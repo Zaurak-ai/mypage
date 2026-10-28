@@ -1,0 +1,11 @@
+{
+  "name": "zaur-site",
+  "version": "1.0.0",
+  "description": "Zaur - 个人主页 (zaur.cn)",
+  "scripts": {
+    "dev": "npx serve . -p 3000"
+  },
+  "keywords": ["homepage", "personal-website", "vue3"],
+  "author": "Zaur",
+  "license": "MIT"
+}

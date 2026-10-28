@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaur</title>
+    <meta name="description" content="Zaur 的个人主页">
+    <meta name="keywords" content="Zaur,个人主页,personal homepage">
+    <meta name="author" content="Zaur">
+    <meta name="theme-color" content="#0d1117">
+    <link rel="canonical" href="https://zaur.cn/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://zaur.cn/">
+    <meta property="og:title" content="Zaur">
+    <meta property="og:description" content="Zaur 的个人主页">
+    <meta property="og:image" content="https://zaur.cn/static/img/avatar.svg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/svg+xml" href="static/img/avatar.svg">
+    <link rel="stylesheet" href="static/css/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+</head>
+
+<body>
+    <div id="app">
+        <canvas id="particles"></canvas>
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+
+        <div class="app-container">
+            <!-- 导航栏 -->
+            <nav class="navbar">
+                <div class="nav-brand">&lt;/&gt; {{ site.name }}</div>
+                <div class="nav-links">
+                    <a v-for="link in navLinks" :key="link.id" :href="'#' + link.id">{{ link.title }}</a>
+                </div>
+            </nav>
+
+            <!-- Hero -->
+            <header class="hero">
+                <div class="hero-content">
+                    <div class="avatar-container">
+                        <img :src="profile.avatar" :alt="profile.name" class="avatar">
+                    </div>
+                    <h1 class="title">
+                        <span>{{ typedText }}</span><span class="cursor">|</span>
+                    </h1>
+                    <p class="subtitle">{{ profile.title }}</p>
+                    <p class="bio">{{ profile.bio }}</p>
+                    <div class="social-links">
+                        <a v-for="social in socialLinks" :key="social.name" :href="social.url" target="_blank"
+                            class="social-link" :title="social.name">
+                            <i :class="social.icon"></i>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <!-- About -->
+                <section id="about" class="section" :class="{ visible: visibleSections.about }">
+                    <div class="section-header">
+                        <i class="ri-user-star-line"></i>
+                        <h2>About Me</h2>
+                        <span class="section-line"></span>
+                    </div>
+                    <div class="about-intro">
+                        <p>{{ about.intro }}</p>
+                    </div>
+                    <div class="about-grid">
+                        <div v-for="card in about.cards" :key="card.title" class="about-card">
+                            <div class="about-icon"><i :class="card.icon"></i></div>
+                            <h3>{{ card.title }}</h3>
+                            <p>{{ card.desc }}</p>
+                        </div>
+                    </div>
+                    <div class="quote-box">
+                        <i class="ri-double-quotes-l"></i>
+                        <p>{{ hitokoto }}</p>
+                    </div>
+                </section>
+
+                <!-- Skills -->
+                <section id="skills" class="section" :class="{ visible: visibleSections.skills }">
+                    <div class="section-header">
+                        <i class="ri-stack-line"></i>
+                        <h2>Technology Stack</h2>
+                        <span class="section-line"></span>
+                    </div>
+                    <div class="tech-categories">
+                        <div v-for="category in skills" :key="category.name" class="tech-category">
+                            <h3><i :class="category.icon"></i> {{ category.name }}</h3>
+                            <div class="tech-items">
+                                <div v-for="item in category.items" :key="item.name" class="tech-item"
+                                    :data-level="item.level">
+                                    <span class="tech-name">{{ item.name }}</span>
+                                    <div class="tech-bar">
+                                        <div class="tech-progress"
+                                            :style="{ width: visibleSections.skills ? item.level + '%' : 0 }"></div>
+                                    </div>
+                                    <span class="tech-level">{{ item.levelName }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Projects -->
+                <section id="projects" class="section" :class="{ visible: visibleSections.projects }">
+                    <div class="section-header">
+                        <i class="ri-folder-fill"></i>
+                        <h2>Core Projects</h2>
+                        <span class="section-line"></span>
+                    </div>
+                    <div class="projects-grid">
+                        <div v-for="project in projects" :key="project.title" class="project-card">
+                            <div class="project-header">
+                                <i :class="project.icon"></i>
+                                <h3>{{ project.title }}</h3>
+                            </div>
+                            <p class="project-desc">{{ project.desc }}</p>
+                            <div class="project-tags">
+                                <span v-for="tag in project.tags" :key="tag">{{ tag }}</span>
+                            </div>
+                            <div class="project-metrics">
+                                <div v-for="metric in project.metrics" :key="metric.label" class="metric">
+                                    <span class="metric-value">{{ metric.value }}</span>
+                                    <span class="metric-label">{{ metric.label }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stats -->
+                <section id="stats" class="section section-stats" :class="{ visible: visibleSections.stats }">
+                    <div class="stats-grid">
+                        <div v-for="stat in stats" :key="stat.label" class="stat-item">
+                            <div class="stat-number" :id="stat.id || null">{{ stat.value }}</div>
+                            <div class="stat-label">{{ stat.label }}</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Poetry -->
+                <section id="poetry" class="section section-poetry" :class="{ visible: visibleSections.poetry }">
+                    <div class="poetry-box">
+                        <i class="ri-quill-pen-line"></i>
+                        <p>{{ poetry }}</p>
+                    </div>
+                </section>
+
+                <!-- Links -->
+                <section id="links" class="section" :class="{ visible: visibleSections.links }">
+                    <div class="section-header">
+                        <i class="ri-link"></i>
+                        <h2>Resources</h2>
+                        <span class="section-line"></span>
+                    </div>
+                    <div class="links-grid">
+                        <a v-for="link in resourceLinks" :key="link.name" :href="link.url" target="_blank"
+                            class="link-card">
+                            <i :class="link.icon"></i>
+                            <span>{{ link.name }}</span>
+                            <p>{{ link.desc }}</p>
+                        </a>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer id="contact" class="footer">
+                <div class="footer-content">
+                    <div class="footer-info">
+                        <h3>{{ site.name }}</h3>
+                        <p>{{ site.slogan }}</p>
+                    </div>
+                    <div class="footer-contact">
+                        <h4>Connect</h4>
+                        <div class="contact-items">
+                            <a v-for="social in socialLinks" :key="social.name" :href="social.url" target="_blank">
+                                <i :class="social.icon"></i> {{ social.name }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p class="copyright-main">&copy; {{ currentYear }} {{ site.name }} · All Rights Reserved</p>
+                    <p class="copyright-sub">
+                        <span>Powered by Vue 3</span>
+                        <span class="divider">|</span>
+                        <span><a href="https://github.com/" target="_blank">GitHub</a></span>
+                        <span class="divider">|</span>
+                        <span>Made with <i class="ri-heart-fill"></i> in China</span>
+                    </p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="static/js/vue.global.prod.js"></script>
+    <script>
+        const { createApp, ref, reactive, onMounted, computed } = Vue;
+
+        createApp({
+            setup() {
+                // ===== 站点配置 =====
+                const site = reactive({
+                    name: 'Zaur',
+                    slogan: 'Stay curious, keep building'
+                });
+
+                // ===== 导航链接 =====
+                const navLinks = ref([
+                    { id: 'about', title: '关于' },
+                    { id: 'skills', title: '技术栈' },
+                    { id: 'projects', title: '项目' },
+                    { id: 'contact', title: '联系' }
+                ]);
+
+                // ===== 个人信息 =====
+                const profile = reactive({
+                    name: 'Zaur',
+                    avatar: 'static/img/avatar.svg',
+                    title: 'Builder · 折腾爱好者',
+                    bio: '写点代码，做点东西，偶尔记录一些想法。这里是我在互联网上的一块自留地。'
+                });
+
+                // ===== 社交链接 =====
+                const socialLinks = ref([
+                    { name: 'GitHub', icon: 'ri-github-fill', url: 'https://github.com/' },
+                    { name: 'Email', icon: 'ri-mail-fill', url: 'mailto:hi@zaur.cn' },
+                    { name: 'X', icon: 'ri-twitter-x-fill', url: 'https://x.com/' },
+                    { name: '微信', icon: 'ri-wechat-fill', url: '#' }
+                ]);
+
+                // ===== 关于我 =====
+                const about = reactive({
+                    intro: '你好，我是 Zaur。这里用来放我的个人简介、正在做的东西，以及可以找到我的方式。',
+                    cards: [
+                        { icon: 'ri-code-s-slash-fill', title: '写代码', desc: '把想法变成能跑起来的东西，从脚本到完整产品都乐意折腾。' },
+                        { icon: 'ri-lightbulb-fill', title: '做产品', desc: '关注真实需求，喜欢从小处着手，快速验证、持续打磨。' },
+                        { icon: 'ri-book-open-fill', title: '记笔记', desc: '把踩过的坑和学到的东西写下来，方便回头翻，也顺手分享。' },
+                        { icon: 'ri-compass-3-fill', title: '瞎折腾', desc: '对新工具、新技术保持好奇，愿意花时间去试错。' }
+                    ]
+                });
+
+                // ===== 技术栈 =====
+                const skills = ref([
+                    {
+                        name: '前端',
+                        icon: 'ri-code-s-fill',
+                        items: [
+                            { name: 'HTML / CSS', level: 85, levelName: '熟练' },
+                            { name: 'JavaScript', level: 80, levelName: '熟练' },
+                            { name: 'Vue / React', level: 70, levelName: '掌握' }
+                        ]
+                    },
+                    {
+                        name: '后端',
+                        icon: 'ri-leaf-fill',
+                        items: [
+                            { name: 'Node.js', level: 80, levelName: '熟练' },
+                            { name: 'Python', level: 75, levelName: '熟练' },
+                            { name: 'Go', level: 60, levelName: '掌握' }
+                        ]
+                    },
+                    {
+                        name: '数据',
+                        icon: 'ri-database-fill',
+                        items: [
+                            { name: 'MySQL', level: 75, levelName: '熟练' },
+                            { name: 'Redis', level: 70, levelName: '掌握' },
+                            { name: 'SQLite / Postgres', level: 65, levelName: '掌握' }
+                        ]
+                    },
+                    {
+                        name: '工具与部署',
+                        icon: 'ri-tools-fill',
+                        items: [
+                            { name: 'Git', level: 85, levelName: '熟练' },
+                            { name: 'Docker', level: 70, levelName: '掌握' },
+                            { name: 'Cloudflare / CI', level: 70, levelName: '掌握' }
+                        ]
+                    }
+                ]);
+
+                // ===== 项目 =====
+                const projects = ref([
+                    {
+                        icon: 'ri-global-fill',
+                        title: '这个站点',
+                        desc: '基于 Vue 3 的单页个人主页，纯静态部署在 Cloudflare Pages 上，域名是 zaur.cn。',
+                        tags: ['Vue 3', 'Cloudflare Pages', 'Static Site'],
+                        metrics: [
+                            { value: '220KB', label: '整站体积' },
+                            { value: '0', label: '服务器成本' }
+                        ]
+                    },
+                    {
+                        icon: 'ri-terminal-box-fill',
+                        title: '你的下一个项目',
+                        desc: '把这里替换成你在做的东西：一句话说清它解决什么问题，再挂上技术标签。',
+                        tags: ['Tag 1', 'Tag 2', 'Tag 3'],
+                        metrics: [
+                            { value: '-', label: '指标一' },
+                            { value: '-', label: '指标二' }
+                        ]
+                    }
+                ]);
+
+                // ===== 统计数据 =====
+                const stats = ref([
+                    { value: '∞', label: '好奇心' },
+                    { value: '24/7', label: '在线' },
+                    { value: '', label: '访客数', id: 'busuanzi_value_site_uv' }
+                ]);
+
+                // ===== 资源链接 =====
+                const resourceLinks = ref([
+                    { name: 'GitHub', icon: 'ri-github-fill', url: 'https://github.com/', desc: '代码仓库' },
+                    { name: 'Cloudflare', icon: 'ri-cloud-fill', url: 'https://dash.cloudflare.com/', desc: '域名与部署' }
+                ]);
+
+                // ===== 动态数据 =====
+                const typedText = ref('');
+                const hitokoto = ref('加载中...');
+                const poetry = ref('加载中...');
+                const currentYear = computed(() => new Date().getFullYear());
+
+                // ===== 可见区域状态 =====
+                const visibleSections = reactive({
+                    about: false, skills: false, projects: false,
+                    stats: false, poetry: false, links: false
+                });
+
+                // ===== 打字效果 =====
+                const typeWriter = () => {
+                    const texts = ['架构改变世界', 'Code is Poetry', 'Stay Hungry, Stay Foolish', '高并发 · 高可用 · 高扩展'];
+                    let textIndex = 0, charIndex = 0, isDeleting = false;
+
+                    const type = () => {
+                        const current = texts[textIndex];
+                        typedText.value = isDeleting ? current.substring(0, --charIndex) : current.substring(0, ++charIndex);
+
+                        if (!isDeleting && charIndex === current.length) {
+                            setTimeout(type, 2000);
+                            isDeleting = true;
+                            return;
+                        }
+                        if (isDeleting && charIndex === 0) {
+                            isDeleting = false;
+                            textIndex = (textIndex + 1) % texts.length;
+                        }
+                        setTimeout(type, isDeleting ? 35 : 75);
+                    };
+                    type();
+                };
+
+                // ===== 粒子背景 =====
+                const initParticles = () => {
+                    const canvas = document.getElementById('particles');
+                    if (!canvas) return;
+                    const ctx = canvas.getContext('2d');
+                    let particles = [];
+                    let mouse = { x: null, y: null };
+
+                    const resize = () => {
+                        canvas.width = window.innerWidth;
+                        canvas.height = window.innerHeight;
+                    };
+                    resize();
+                    window.addEventListener('resize', resize);
+                    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+                    class Particle {
+                        constructor() {
+                            this.x = Math.random() * canvas.width;
+                            this.y = Math.random() * canvas.height;
+                            this.vx = (Math.random() - 0.5) * 0.6;
+                            this.vy = (Math.random() - 0.5) * 0.6;
+                            this.r = Math.random() * 2 + 1;
+                            this.color = Math.random() > 0.5 ? '88, 166, 255' : '163, 113, 247';
+                        }
+                        update() {
+                            this.x += this.vx;
+                            this.y += this.vy;
+                            if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                            if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                            if (mouse.x && mouse.y) {
+                                const dx = mouse.x - this.x, dy = mouse.y - this.y;
+                                const d = Math.sqrt(dx * dx + dy * dy);
+                                if (d < 150) { this.x -= dx * 0.01; this.y -= dy * 0.01; }
+                            }
+                        }
+                        draw() {
+                            ctx.beginPath();
+                            ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                            ctx.fillStyle = `rgba(${this.color}, 0.8)`;
+                            ctx.shadowBlur = 10;
+                            ctx.shadowColor = `rgba(${this.color}, 0.5)`;
+                            ctx.fill();
+                            ctx.shadowBlur = 0;
+                        }
+                    }
+
+                    const init = () => {
+                        const count = Math.min(80, Math.floor(canvas.width * canvas.height / 15000));
+                        for (let i = 0; i < count; i++) particles.push(new Particle());
+                    };
+
+                    const animate = () => {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        particles.forEach(p => { p.update(); p.draw(); });
+                        for (let i = 0; i < particles.length; i++) {
+                            for (let j = i + 1; j < particles.length; j++) {
+                                const dx = particles[i].x - particles[j].x;
+                                const dy = particles[i].y - particles[j].y;
+                                const d = Math.sqrt(dx * dx + dy * dy);
+                                if (d < 120) {
+                                    const gradient = ctx.createLinearGradient(
+                                        particles[i].x, particles[i].y,
+                                        particles[j].x, particles[j].y
+                                    );
+                                    gradient.addColorStop(0, `rgba(${particles[i].color}, ${0.4 - d / 300})`);
+                                    gradient.addColorStop(1, `rgba(${particles[j].color}, ${0.4 - d / 300})`);
+                                    ctx.beginPath();
+                                    ctx.moveTo(particles[i].x, particles[i].y);
+                                    ctx.lineTo(particles[j].x, particles[j].y);
+                                    ctx.strokeStyle = gradient;
+                                    ctx.lineWidth = 0.8;
+                                    ctx.stroke();
+                                }
+                            }
+                        }
+                        requestAnimationFrame(animate);
+                    };
+                    init();
+                    animate();
+                };
+
+                // ===== 滚动监听 =====
+                const initScrollObserver = () => {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            const id = entry.target.id;
+                            if (id && visibleSections.hasOwnProperty(id)) {
+                                visibleSections[id] = entry.isIntersecting;
+                            }
+                        });
+                    }, { threshold: 0.15 });
+
+                    document.querySelectorAll('.section').forEach(section => {
+                        observer.observe(section);
+                    });
+                };
+
+                // ===== 加载外部数据 =====
+                const loadExternalData = () => {
+                    // 一言
+                    fetch('https://v1.hitokoto.cn')
+                        .then(r => r.json())
+                        .then(d => { hitokoto.value = d.hitokoto + ' —— ' + (d.from || ''); })
+                        .catch(() => { hitokoto.value = '代码如诗，人生如歌。'; });
+
+                    // 诗词
+                    const js = document.createElement('script');
+                    js.src = 'https://sdk.jinrishici.com/v2/browser/jinrishici.js';
+                    js.onload = () => {
+                        jinrishici.load(r => { poetry.value = r.data.content; });
+                    };
+                    document.body.appendChild(js);
+
+                    // 访客统计
+                    const bs = document.createElement('script');
+                    bs.src = '//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+                    bs.async = true;
+                    document.body.appendChild(bs);
+                };
+
+                onMounted(() => {
+                    typeWriter();
+                    initParticles();
+                    initScrollObserver();
+                    loadExternalData();
+
+                    // 标签页切换
+                    document.addEventListener('visibilitychange', () => {
+                        document.title = document.hidden ? '(๑•́ ₃•̀) 页面走丢了' : `${site.name} | Senior Backend Engineer`;
+                    });
+
+                    console.log(`%c⚡ ${site.name} - 探索未知`, 'color:#58a6ff;font-size:16px;font-weight:bold');
+                });
+
+                return {
+                    site, navLinks, profile, socialLinks, about, skills, projects,
+                    stats, resourceLinks, typedText, hitokoto, poetry,
+                    currentYear, visibleSections
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+
+</html>
