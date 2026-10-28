@@ -33,7 +33,9 @@ npm run dev      # 起在 http://localhost:3000
 
 改完刷新就能看到，不需要构建。
 
-头像换掉 `static/img/avatar.svg` 即可（也可以换成 `.png`，记得同步改 `profile.avatar` 的路径）。
+头像是 `static/img/avatar.png`（512×512，白底已抠成透明）。要换的话，把源图丢到 `_assets/avatar-src.jpg`，跑 `python3 _assets/make_avatar.py` 会自动裁掉白边并生成透明 PNG。
+
+微信号那一项设了 `copy: 'Zaurac'`，点击图标会复制到剪贴板并弹提示，不会跳转。
 
 ## 部署到 Cloudflare Pages
 

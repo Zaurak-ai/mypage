@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zaur</title>
-    <meta name="description" content="Zaur 的个人主页">
-    <meta name="keywords" content="Zaur,个人主页,personal homepage">
-    <meta name="author" content="Zaur">
+    <title>maxmrgg-ai | Zaur</title>
+    <meta name="description" content="maxmrgg-ai 的个人主页 —— 写代码，做东西，把想法变成能跑起来的样子。">
+    <meta name="keywords" content="maxmrgg-ai,Zaur,个人主页,独立开发者">
+    <meta name="author" content="maxmrgg-ai">
     <meta name="theme-color" content="#0d1117">
     <link rel="canonical" href="https://zaur.cn/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://zaur.cn/">
-    <meta property="og:title" content="Zaur">
-    <meta property="og:description" content="Zaur 的个人主页">
-    <meta property="og:image" content="https://zaur.cn/static/img/avatar.svg">
+    <meta property="og:title" content="maxmrgg-ai | Zaur">
+    <meta property="og:description" content="写代码，做东西，把想法变成能跑起来的样子。">
+    <meta property="og:image" content="https://zaur.cn/static/img/avatar.png">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/svg+xml" href="static/img/avatar.svg">
+    <link rel="icon" type="image/png" href="static/img/avatar.png">
     <link rel="stylesheet" href="static/css/index.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
 </head>
@@ -49,7 +49,8 @@
                     <p class="bio">{{ profile.bio }}</p>
                     <div class="social-links">
                         <a v-for="social in socialLinks" :key="social.name" :href="social.url" target="_blank"
-                            class="social-link" :title="social.name">
+                            class="social-link" :title="social.tip || social.name"
+                            @click="onSocial(social, $event)">
                             <i :class="social.icon"></i>
                         </a>
                     </div>
@@ -178,7 +179,8 @@
                     <div class="footer-contact">
                         <h4>Connect</h4>
                         <div class="contact-items">
-                            <a v-for="social in socialLinks" :key="social.name" :href="social.url" target="_blank">
+                            <a v-for="social in socialLinks" :key="social.name" :href="social.url" target="_blank"
+                                @click="onSocial(social, $event)">
                                 <i :class="social.icon"></i> {{ social.name }}
                             </a>
                         </div>
@@ -195,6 +197,8 @@
                     </p>
                 </div>
             </footer>
+
+            <div v-if="toast" class="copy-toast">{{ toast }}</div>
         </div>
     </div>
 
@@ -207,7 +211,7 @@
                 // ===== 站点配置 =====
                 const site = reactive({
                     name: 'Zaur',
-                    slogan: 'Stay curious, keep building'
+                    slogan: '互联网上的一块自留地'
                 });
 
                 // ===== 导航链接 =====
@@ -220,28 +224,28 @@
 
                 // ===== 个人信息 =====
                 const profile = reactive({
-                    name: 'Zaur',
-                    avatar: 'static/img/avatar.svg',
-                    title: 'Builder · 折腾爱好者',
-                    bio: '写点代码，做点东西，偶尔记录一些想法。这里是我在互联网上的一块自留地。'
+                    name: 'maxmrgg-ai',
+                    avatar: 'static/img/avatar.png',
+                    title: '写代码，做东西，把想法变成能跑起来的样子',
+                    bio: '你好，我是 maxmrgg-ai。Zaur 是我给自己留的一块地方，放正在做的东西、一些想法，以及能找到我的方式。'
                 });
 
                 // ===== 社交链接 =====
                 const socialLinks = ref([
-                    { name: 'GitHub', icon: 'ri-github-fill', url: 'https://github.com/' },
-                    { name: 'Email', icon: 'ri-mail-fill', url: 'mailto:hi@zaur.cn' },
-                    { name: 'X', icon: 'ri-twitter-x-fill', url: 'https://x.com/' },
-                    { name: '微信', icon: 'ri-wechat-fill', url: '#' }
+                    { name: 'GitHub', icon: 'ri-github-fill', url: 'https://github.com/maxmrgg-ai' },
+                    { name: 'iCloud 邮箱', icon: 'ri-mail-fill', url: 'mailto:maxmrgg@icloud.com', tip: 'maxmrgg@icloud.com' },
+                    { name: '域名邮箱', icon: 'ri-mail-send-fill', url: 'mailto:maxmrgg@zaur.cn', tip: 'maxmrgg@zaur.cn' },
+                    { name: '微信', icon: 'ri-wechat-fill', url: '#', tip: '点击复制微信号 Zaurac', copy: 'Zaurac' }
                 ]);
 
                 // ===== 关于我 =====
                 const about = reactive({
-                    intro: '你好，我是 Zaur。这里用来放我的个人简介、正在做的东西，以及可以找到我的方式。',
+                    intro: '你好，我是 maxmrgg-ai。平时写代码、做点小东西，对 AI 和自动化尤其上心 —— 凡是要重复做的事，我总想让它自己跑起来。这个站用来记录我在做什么，也方便你找到我。',
                     cards: [
-                        { icon: 'ri-code-s-slash-fill', title: '写代码', desc: '把想法变成能跑起来的东西，从脚本到完整产品都乐意折腾。' },
-                        { icon: 'ri-lightbulb-fill', title: '做产品', desc: '关注真实需求，喜欢从小处着手，快速验证、持续打磨。' },
-                        { icon: 'ri-book-open-fill', title: '记笔记', desc: '把踩过的坑和学到的东西写下来，方便回头翻，也顺手分享。' },
-                        { icon: 'ri-compass-3-fill', title: '瞎折腾', desc: '对新工具、新技术保持好奇，愿意花时间去试错。' }
+                        { icon: 'ri-code-s-slash-fill', title: '写代码', desc: '从几行脚本到完整的小产品都愿意动手，能跑起来比讲得漂亮更重要。' },
+                        { icon: 'ri-sparkling-fill', title: '折腾 AI', desc: '关注大模型能怎么真正落地，把模型能力接进日常工作流里，而不是停在聊天框。' },
+                        { icon: 'ri-lightbulb-fill', title: '做东西', desc: '从自己真实遇到的麻烦出发，先做个能用的最小版本，再一点点打磨。' },
+                        { icon: 'ri-book-open-fill', title: '记下来', desc: '踩过的坑和学到的东西会写成笔记，方便以后回头翻，也顺手分享给需要的人。' }
                     ]
                 });
 
@@ -289,22 +293,32 @@
                 const projects = ref([
                     {
                         icon: 'ri-global-fill',
-                        title: '这个站点',
-                        desc: '基于 Vue 3 的单页个人主页，纯静态部署在 Cloudflare Pages 上，域名是 zaur.cn。',
+                        title: 'zaur.cn',
+                        desc: '你现在看到的这个站。Vue 3 单页、纯静态、零构建，托管在 Cloudflare Pages 上，推一次 Git 就上线。',
                         tags: ['Vue 3', 'Cloudflare Pages', 'Static Site'],
                         metrics: [
                             { value: '220KB', label: '整站体积' },
-                            { value: '0', label: '服务器成本' }
+                            { value: '¥0', label: '服务器成本' }
+                        ]
+                    },
+                    {
+                        icon: 'ri-sparkling-fill',
+                        title: 'AI 小工具',
+                        desc: '把大模型接进日常重复劳动里的小工具集 —— 整理信息、批量处理、自动摘要，能自己跑的就不手动做。',
+                        tags: ['LLM API', 'Python', 'Automation'],
+                        metrics: [
+                            { value: '进行中', label: '状态' },
+                            { value: '自用', label: '当前阶段' }
                         ]
                     },
                     {
                         icon: 'ri-terminal-box-fill',
-                        title: '你的下一个项目',
-                        desc: '把这里替换成你在做的东西：一句话说清它解决什么问题，再挂上技术标签。',
-                        tags: ['Tag 1', 'Tag 2', 'Tag 3'],
+                        title: '代码片段库',
+                        desc: '平时攒下来的脚本和常用片段，按场景分类放在 GitHub 上，下次遇到同样的问题直接拿来改。',
+                        tags: ['Shell', 'Python', 'Snippets'],
                         metrics: [
-                            { value: '-', label: '指标一' },
-                            { value: '-', label: '指标二' }
+                            { value: '持续更新', label: '状态' },
+                            { value: 'MIT', label: '开源协议' }
                         ]
                     }
                 ]);
@@ -312,7 +326,7 @@
                 // ===== 统计数据 =====
                 const stats = ref([
                     { value: '∞', label: '好奇心' },
-                    { value: '24/7', label: '在线' },
+                    { value: '2026', label: '站点上线' },
                     { value: '', label: '访客数', id: 'busuanzi_value_site_uv' }
                 ]);
 
@@ -336,7 +350,7 @@
 
                 // ===== 打字效果 =====
                 const typeWriter = () => {
-                    const texts = ['架构改变世界', 'Code is Poetry', 'Stay Hungry, Stay Foolish', '高并发 · 高可用 · 高扩展'];
+                    const texts = ['Hello, World', '把想法做成能跑起来的东西', 'Stay Curious, Keep Building', 'Building in Public'];
                     let textIndex = 0, charIndex = 0, isDeleting = false;
 
                     const type = () => {
@@ -455,6 +469,24 @@
                     });
                 };
 
+                // ===== 复制（微信号等） =====
+                const toast = ref('');
+                const copyText = async (text) => {
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        toast.value = '已复制：' + text;
+                    } catch (e) {
+                        toast.value = text;
+                    }
+                    setTimeout(() => { toast.value = ''; }, 2000);
+                };
+                const onSocial = (social, e) => {
+                    if (social.copy) {
+                        e.preventDefault();
+                        copyText(social.copy);
+                    }
+                };
+
                 // ===== 加载外部数据 =====
                 const loadExternalData = () => {
                     // 一言
@@ -486,16 +518,16 @@
 
                     // 标签页切换
                     document.addEventListener('visibilitychange', () => {
-                        document.title = document.hidden ? '(๑•́ ₃•̀) 页面走丢了' : `${site.name} | Senior Backend Engineer`;
+                        document.title = document.hidden ? '(๑•́ ₃•̀) 页面走丢了' : `${profile.name} | ${site.name}`;
                     });
 
-                    console.log(`%c⚡ ${site.name} - 探索未知`, 'color:#58a6ff;font-size:16px;font-weight:bold');
+                    console.log(`%c⚡ ${site.name} — ${site.slogan}`, 'color:#58a6ff;font-size:16px;font-weight:bold');
                 });
 
                 return {
                     site, navLinks, profile, socialLinks, about, skills, projects,
                     stats, resourceLinks, typedText, hitokoto, poetry,
-                    currentYear, visibleSections
+                    currentYear, visibleSections, toast, onSocial
                 };
             }
         }).mount('#app');
