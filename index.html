@@ -83,9 +83,8 @@
                     <div class="quote-box">
                         <i class="ri-double-quotes-l"></i>
                         <div class="quote-content" :key="quoteIndex">
-                            <p class="quote-text">{{ currentQuote.zh }}</p>
                             <p class="quote-original">{{ currentQuote.en }}</p>
-                            <p class="quote-author">— {{ currentQuote.author }}<span v-if="currentQuote.source">，{{ currentQuote.source }}</span></p>
+                            <p class="quote-author">— {{ currentQuote.author }}</p>
                         </div>
                     </div>
                 </section>
@@ -104,6 +103,10 @@
                                 <div class="timeline-date">{{ item.date }}</div>
                                 <h3>{{ item.title }}</h3>
                                 <p class="timeline-company">{{ item.company }}</p>
+                                <div class="timeline-meta">
+                                    <span class="timeline-gpa">GPA {{ item.gpa }}</span>
+                                    <span class="timeline-major">专业 · {{ item.major }}</span>
+                                </div>
                                 <p class="timeline-desc">{{ item.desc }}</p>
                             </div>
                         </div>
@@ -119,7 +122,11 @@
                     </div>
                     <div class="tech-categories">
                         <div v-for="category in skills" :key="category.name" class="tech-category">
-                            <h3><i :class="category.icon"></i> {{ category.name }}</h3>
+                            <div class="tech-head">
+                                <span class="tech-index">{{ category.index }}</span>
+                                <h3><i :class="category.icon"></i> {{ category.name }}</h3>
+                            </div>
+                            <p class="tech-desc">{{ category.desc }}</p>
                             <div class="tech-items">
                                 <div v-for="item in category.items" :key="item.name" class="tech-item"
                                     :data-level="item.level">
@@ -291,46 +298,50 @@
                     ]
                 });
 
-                // ===== 教育经历（学位、专业、绩点与公开荣誉） =====
+                // ===== 教育经历（绩点与专业作为独立字段展示） =====
                 const experience = ref([
                     { date: '2025.09 – 2028.06（预计）', title: '细胞生物学 · 学术型硕士', company: '中山大学 · 生命科学学院',
-                        desc: '专业：细胞生物学｜硕士 GPA 4.0 / 4.0；获中山大学研究生二等奖助金（2025）；以第七作者发表论文于 Molecular Therapy（2026）。' },
+                        major: '细胞生物学', gpa: '4.0 / 4.0',
+                        desc: '获中山大学研究生二等奖助金（2025）；以第七作者发表论文于 Molecular Therapy（2026）。' },
                     { date: '2021.09 – 2025.06', title: '生物技术 · 本科', company: '中山大学 · 生命科学学院',
-                        desc: '专业：生物技术｜本科 GPA 3.7 / 4.0；连续三年获中山大学优秀学生奖学金（2021–2024）；院级优秀毕业论文；两项大学生创新创业项目优秀结题；本科期间担任班长兼副团支书。' }
+                        major: '生物技术', gpa: '3.7 / 4.0',
+                        desc: '连续三年获中山大学优秀学生奖学金（2021–2024）；院级优秀毕业论文；两项大学生创新创业项目优秀结题；本科期间担任班长兼副团支书。' }
                 ]);
 
-                // ===== 技能（按简历归类，进度条为示意） =====
+                // ===== 技能（按「构建 → 检测 → 平台 → 计算」组织，进度条为示意） =====
                 const skills = ref([
                     {
-                        name: '分子与细胞实验',
-                        icon: 'ri-flask-fill',
+                        index: '01', name: '分子与细胞实验', icon: 'ri-flask-fill',
+                        desc: '从构建到验证的基础实验能力',
                         items: [
-                            { name: '分子克隆与细胞培养', level: 85, levelName: '熟练' },
-                            { name: '稳转株筛选与流式细胞术', level: 80, levelName: '熟练' },
-                            { name: 'Western blot 与蛋白稳定性实验', level: 78, levelName: '熟练' }
+                            { name: '分子克隆', level: 85, levelName: '熟练' },
+                            { name: '细胞培养与稳转株筛选', level: 82, levelName: '熟练' },
+                            { name: '流式细胞术', level: 80, levelName: '熟练' },
+                            { name: '蛋白稳定性实验', level: 75, levelName: '掌握' }
                         ]
                     },
                     {
-                        name: '成像与组织学',
-                        icon: 'ri-microscope-line',
+                        index: '02', name: '检测与成像', icon: 'ri-microscope-line',
+                        desc: '蛋白与组织层面的信号读取',
                         items: [
+                            { name: 'Western blot', level: 82, levelName: '熟练' },
                             { name: '多重免疫荧光', level: 75, levelName: '掌握' },
                             { name: '组织学验证', level: 72, levelName: '掌握' },
-                            { name: '免疫指标检测', level: 70, levelName: '掌握' }
+                            { name: 'ELISA 检测', level: 72, levelName: '掌握' }
                         ]
                     },
                     {
-                        name: '蛋白表达与检测',
-                        icon: 'ri-test-tube-line',
+                        index: '03', name: '表达平台与模型', icon: 'ri-test-tube-line',
+                        desc: '重组表达体系与体内模型的搭建',
                         items: [
                             { name: '毕赤酵母分泌表达', level: 75, levelName: '掌握' },
-                            { name: '表达体系构建与优化', level: 70, levelName: '掌握' },
-                            { name: 'ELISA 检测', level: 70, levelName: '掌握' }
+                            { name: '表达体系构建与优化', level: 72, levelName: '掌握' },
+                            { name: '动物模型构建', level: 70, levelName: '掌握' }
                         ]
                     },
                     {
-                        name: '生物信息与计算工具',
-                        icon: 'ri-bar-chart-box-fill',
+                        index: '04', name: '计算与工具', icon: 'ri-bar-chart-box-fill',
+                        desc: '数据分析与工程化工具',
                         items: [
                             { name: '单细胞转录组与生信分析', level: 80, levelName: '掌握' },
                             { name: 'Bash', level: 78, levelName: '熟练' },
@@ -404,11 +415,11 @@
                     }
                 ]);
 
-                // ===== 统计数据（访客数为静态展示值，不依赖第三方计数） =====
+                // ===== 统计数据（绩点已移至 Education，避免重复） =====
                 const stats = ref([
-                    { value: '4.0', label: '硕士 GPA / 4.0' },
-                    { value: '3.7', label: '本科 GPA / 4.0' },
+                    { value: '2025', label: '硕士入学' },
                     { value: '2021', label: '入读中山大学' },
+                    { value: '1', label: '已发表论文' },
                     { value: '50', label: '访客数' }
                 ]);
 
@@ -422,22 +433,16 @@
                 // ===== 名人引言（生科 / 计算交叉，均附可查出处） =====
                 const quotes = ref([
                     {
-                        zh: '若无演化之光，生物学中的一切都无法理解。',
                         en: 'Nothing in Biology Makes Sense Except in the Light of Evolution.',
-                        author: 'Theodosius Dobzhansky',
-                        source: 'American Biology Teacher, 1973'
+                        author: 'Theodosius Dobzhansky'
                     },
                     {
-                        zh: '科学的进步依赖新技术、新发现与新思想，而且大致是这个顺序。',
                         en: 'Progress in science depends on new techniques, new discoveries and new ideas, probably in that order.',
-                        author: 'Sydney Brenner',
-                        source: '1980 · 2002 年诺贝尔生理学或医学奖得主'
+                        author: 'Sydney Brenner'
                     },
                     {
-                        zh: '机器能否思考，和潜艇能否游泳一样，是个不相干的问题。',
                         en: 'The question of whether Machines Can Think is about as relevant as the question of whether Submarines Can Swim.',
-                        author: 'Edsger W. Dijkstra',
-                        source: 'EWD898, The threats to computing science, 1984'
+                        author: 'Edsger W. Dijkstra'
                     }
                 ]);
                 const quoteIndex = ref(0);

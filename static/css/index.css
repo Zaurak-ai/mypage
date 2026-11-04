@@ -160,21 +160,30 @@ body {
 .quote-box > i { color: var(--accent); opacity: 0.45; font-size: 1.35rem; flex-shrink: 0; line-height: 1; margin-top: 0.15rem; }
 .quote-content { flex: 1; animation: quote-in 0.45s ease-out; }
 @keyframes quote-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-.quote-text { font-size: 0.98rem; color: var(--text-primary); line-height: 1.65; margin-bottom: 0.35rem; }
-.quote-original { font-size: 0.78rem; color: var(--text-muted); font-style: italic; line-height: 1.5; }
-.quote-author { font-size: 0.76rem; color: var(--accent); margin-top: 0.45rem; letter-spacing: 0.2px; }
-.quote-author span { color: var(--text-muted); letter-spacing: 0; }
+.quote-original { font-size: 1rem; color: var(--text-primary); line-height: 1.7; font-style: italic; }
+.quote-author { font-size: 0.8rem; color: var(--accent); margin-top: 0.65rem; letter-spacing: 0.3px; }
 
-/* ===== Tech Stack ===== */
-.tech-categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-.tech-category h3 { font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+/* ===== Research Skills ===== */
+.tech-categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.tech-category {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.15rem;
+    transition: border-color 0.25s, transform 0.25s;
+}
+.tech-category:hover { border-color: var(--border-accent); transform: translateY(-2px); }
+.tech-head { display: flex; align-items: baseline; gap: 0.6rem; }
+.tech-index { font-family: 'SF Mono', monospace; font-size: 0.78rem; color: var(--accent); opacity: 0.65; letter-spacing: 0.05em; }
+.tech-category h3 { font-size: 0.92rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0; display: flex; align-items: center; gap: 0.5rem; }
 .tech-category h3 i { color: var(--accent-secondary); font-size: 1rem; }
-.tech-items { display: flex; flex-direction: column; gap: 0.6rem; }
-.tech-item { display: grid; grid-template-columns: 130px 1fr 45px; align-items: center; gap: 0.8rem; }
-.tech-name { font-size: 0.88rem; color: var(--text-primary); }
-.tech-bar { height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 3px; overflow: hidden; }
+.tech-desc { font-size: 0.75rem; color: var(--text-muted); margin: 0.35rem 0 0.9rem; }
+.tech-items { display: flex; flex-direction: column; gap: 0.55rem; }
+.tech-item { display: grid; grid-template-columns: 120px 1fr 40px; align-items: center; gap: 0.7rem; }
+.tech-name { font-size: 0.85rem; color: var(--text-secondary); }
+.tech-bar { height: 4px; background: rgba(255, 255, 255, 0.07); border-radius: 3px; overflow: hidden; }
 .tech-progress { height: 100%; width: 0; background: var(--accent-gradient); border-radius: 3px; transition: width 0.8s ease-out; }
-.tech-level { font-size: 0.75rem; color: var(--accent-green); text-align: right; font-weight: 500; }
+.tech-level { font-size: 0.72rem; color: var(--text-muted); text-align: right; font-weight: 500; }
 
 /* ===== Projects ===== */
 .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
@@ -231,6 +240,16 @@ body {
 .timeline-date { font-size: 0.78rem; color: var(--accent); margin-bottom: 0.25rem; font-weight: 500; }
 .timeline-content h3 { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.2rem; }
 .timeline-company { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.4rem; }
+.timeline-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 0.6rem; }
+.timeline-gpa, .timeline-major {
+    font-size: 0.72rem;
+    padding: 0.16rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-accent);
+    background: rgba(88, 166, 255, 0.10);
+    color: var(--accent);
+}
+.timeline-major { border-color: var(--border); background: transparent; color: var(--text-secondary); }
 .timeline-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
 
 /* ===== Stats ===== */

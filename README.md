@@ -26,12 +26,12 @@ npm run dev      # 起在 http://localhost:3000
 | `profile` | 头像、名字、一句话职位、简介 |
 | `socialLinks` | 社交链接（图标名见 [Remix Icon](https://remixicon.com/)） |
 | `about` | 关于我的文案 + 卡片 |
-| `experience` | 教育 / 工作经历时间线 |
-| `skills` | 技术栈分组和熟练度 |
+| `experience` | 教育时间线（`major` / `gpa` 会渲染成徽标，绩点只在此处展示） |
+| `skills` | 技能分组，按「构建 → 检测 → 平台 → 计算」排序，含序号与定位说明 |
 | `projects` | 项目卡片 |
-| `stats` | 中间那排统计数字（访客数为静态展示值） |
+| `stats` | 统计数字（与 Education 不重复；访客数为静态展示值 50） |
 | `resourceLinks` | 底部的资源卡片 |
-| `quotes` | 名人引言（中文译句、英文原句、作者、出处），每 9 秒轮换 |
+| `quotes` | 名人引言：英文原句与作者，每 9 秒轮换 |
 
 改完刷新就能看到，不需要构建。
 
