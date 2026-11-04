@@ -5,15 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>maxmrgg-ai | Zaur</title>
-    <meta name="description" content="maxmrgg-ai，中山大学生命科学学院硕士研究生。本硕均就读于中山大学（2021–2025 / 2025–），关注生命科学与计算、AI 的交叉，这里是我的个人主页。">
-    <meta name="keywords" content="maxmrgg-ai,Zaur,中山大学,生命科学学院,研究生,生物信息,个人主页">
+    <meta name="description" content="maxmrgg-ai，中山大学生命科学学院细胞生物学方向硕士在读。研究围绕肿瘤免疫与蛋白糖基化，兼做单细胞转录组数据分析。">
+    <meta name="keywords" content="maxmrgg-ai,Zaur,中山大学,生命科学学院,细胞生物学,肿瘤免疫,单细胞转录组">
     <meta name="author" content="maxmrgg-ai">
     <meta name="theme-color" content="#0d1117">
     <link rel="canonical" href="https://zaur.cn/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://zaur.cn/">
     <meta property="og:title" content="maxmrgg-ai | Zaur">
-    <meta property="og:description" content="中山大学生命科学学院研究生，本硕均就读于中山大学。关注生命科学与计算、AI 的交叉。">
+    <meta property="og:description" content="中山大学生命科学学院硕士在读，细胞生物学方向，关注肿瘤免疫与糖基化修饰。">
     <meta property="og:image" content="https://zaur.cn/static/img/avatar.png">
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" href="static/img/avatar.png">
@@ -110,7 +110,7 @@
                 <section id="skills" class="section" :class="{ visible: visibleSections.skills }">
                     <div class="section-header">
                         <i class="ri-stack-line"></i>
-                        <h2>Technology Stack</h2>
+                        <h2>Research Skills</h2>
                         <span class="section-line"></span>
                     </div>
                     <div class="tech-categories">
@@ -135,7 +135,7 @@
                 <section id="projects" class="section" :class="{ visible: visibleSections.projects }">
                     <div class="section-header">
                         <i class="ri-folder-fill"></i>
-                        <h2>Core Projects</h2>
+                        <h2>Research</h2>
                         <span class="section-line"></span>
                     </div>
                     <div class="projects-grid">
@@ -255,24 +255,24 @@
                 // ===== 站点配置 =====
                 const site = reactive({
                     name: 'Zaur',
-                    slogan: '生命科学 × 代码'
+                    slogan: '细胞生物学 × 肿瘤免疫'
                 });
 
                 // ===== 导航链接 =====
                 const navLinks = ref([
                     { id: 'about', title: '关于' },
                     { id: 'experience', title: '经历' },
-                    { id: 'skills', title: '技术栈' },
-                    { id: 'projects', title: '项目' },
+                    { id: 'skills', title: '技能' },
+                    { id: 'projects', title: '研究' },
                     { id: 'contact', title: '联系' }
                 ]);
 
-                // ===== 个人信息 =====
+                // ===== 个人信息（仅用化名，不写入真实姓名等身份字段） =====
                 const profile = reactive({
                     name: 'maxmrgg-ai',
                     avatar: 'static/img/avatar.png',
-                    title: '中山大学生命科学学院 · 硕士研究生',
-                    bio: '本硕都在中山大学（2021–2025 本科，2025– 硕士）。专业在生命科学这一侧，业余常跑到代码、数据和 AI 这一侧。这里是我在互联网上的一块自留地。'
+                    title: '中山大学生命科学学院 · 细胞生物学硕士在读',
+                    bio: '本硕均就读于中山大学（2021–2025 本科 / 2025– 硕士），细胞生物学方向。研究围绕肿瘤免疫与糖基化修饰展开，同时承担单细胞转录组的数据分析工作。'
                 });
 
                 // ===== 联系方式（带弹窗展示，不再直接跳邮件客户端） =====
@@ -287,104 +287,113 @@
                         popup: { label: '微信号', value: 'Zaurac' } }
                 ]);
 
-                // ===== 关于我 =====
+                // ===== 关于我（脱敏后的学术概览） =====
                 const about = reactive({
-                    intro: '我是 maxmrgg-ai，中山大学生命科学学院研究生。本科四年（2021–2025）和现在的硕士阶段（2025–）都在中大度过。专业训练在生命科学一侧，兴趣却常常跑到计算与工具这一侧 —— 习惯用代码把重复的数据整理、文献管理和分析流程自动化，也关注 AI 能给生命科学带来什么实际改变。这个站放我的简介、正在做的东西和联系方式。',
+                    intro: '我是 maxmrgg-ai，中山大学生命科学学院细胞生物学方向学术型硕士在读。本科与硕士阶段都在中大度过，研究集中在肿瘤免疫与糖基化修饰，平时也负责单细胞转录组数据的预处理与结果验证。这里放一份简要履历、研究方向和联系方式。',
                     cards: [
-                        { icon: 'ri-flask-line', title: '生命科学', desc: '本硕均就读于中山大学生命科学学院，接受系统的生物学训练。' },
-                        { icon: 'ri-code-s-slash-fill', title: '数据与代码', desc: '用 Python / R 处理和分析数据，把重复流程写成脚本，能自动的就不手动。' },
-                        { icon: 'ri-sparkling-fill', title: 'AI 工具', desc: '关注大模型与生物数据的结合，尝试把 AI 接进文献整理和日常研究流程。' },
-                        { icon: 'ri-book-open-fill', title: '记录分享', desc: '把踩过的坑和读到的东西记下来，方便回头翻，也顺手分享。' }
+                        { icon: 'ri-microscope-line', title: '细胞生物学', desc: '硕士阶段主修方向，本硕均在中山大学生命科学学院接受系统训练。' },
+                        { icon: 'ri-shield-check-line', title: '肿瘤免疫', desc: '关注糖基化修饰与肿瘤免疫逃逸，围绕主线课题开展机制研究。' },
+                        { icon: 'ri-bar-chart-box-fill', title: '单细胞与生信', desc: '单细胞转录组数据预处理与结果验证，参与肿瘤微环境相关分析。' }
                     ]
                 });
 
-                // ===== 教育经历 =====
+                // ===== 教育经历（仅保留学位、时间与公开荣誉） =====
                 const experience = ref([
-                    { date: '2025 – 至今', title: '硕士研究生', company: '中山大学 · 生命科学学院',
-                        desc: '继续在生命科学学院攻读硕士学位，本硕均就读于中山大学。' },
-                    { date: '2021 – 2025', title: '本科', company: '中山大学 · 生命科学学院',
-                        desc: '本科四年完成生命科学专业训练，期间逐渐把编程与数据分析变成第二工具箱。' }
+                    { date: '2025.09 – 2028.06（预计）', title: '细胞生物学 · 学术型硕士', company: '中山大学 · 生命科学学院',
+                        desc: '硕士 GPA 4.0 / 4.0；获中山大学研究生二等奖助金（2025）；以第七作者发表论文于 Molecular Therapy（2026）。' },
+                    { date: '2021.09 – 2025.06', title: '本科', company: '中山大学 · 生命科学学院',
+                        desc: '连续三年获中山大学优秀学生奖学金（2021–2024）；院级优秀毕业论文；两项大学生创新创业项目优秀结题。' }
                 ]);
 
-                // ===== 技术栈（按生科 + 计算方向整理，可按实际情况调整） =====
+                // ===== 技能（按简历归类，进度条为示意） =====
                 const skills = ref([
                     {
-                        name: '编程与脚本',
-                        icon: 'ri-code-s-fill',
-                        items: [
-                            { name: 'Python', level: 80, levelName: '熟练' },
-                            { name: 'R', level: 65, levelName: '掌握' },
-                            { name: 'Shell / Bash', level: 70, levelName: '掌握' }
-                        ]
-                    },
-                    {
-                        name: '数据分析',
-                        icon: 'ri-bar-chart-box-fill',
-                        items: [
-                            { name: '统计与可视化', level: 75, levelName: '熟练' },
-                            { name: 'Pandas / Tidyverse', level: 70, levelName: '掌握' },
-                            { name: '组学数据处理', level: 60, levelName: '在学' }
-                        ]
-                    },
-                    {
-                        name: '生命科学',
+                        name: '分子与细胞实验',
                         icon: 'ri-flask-fill',
                         items: [
-                            { name: '分子生物学实验', level: 75, levelName: '熟练' },
-                            { name: '文献检索与整理', level: 80, levelName: '熟练' },
-                            { name: '生物信息基础', level: 60, levelName: '在学' }
+                            { name: '分子克隆与细胞培养', level: 85, levelName: '熟练' },
+                            { name: '稳转株筛选与流式细胞术', level: 80, levelName: '熟练' },
+                            { name: 'Western blot 与蛋白稳定性实验', level: 78, levelName: '熟练' }
                         ]
                     },
                     {
-                        name: '工具与部署',
-                        icon: 'ri-tools-fill',
+                        name: '成像与组织学',
+                        icon: 'ri-microscope-line',
                         items: [
-                            { name: 'Git / GitHub', level: 75, levelName: '熟练' },
-                            { name: 'Linux', level: 65, levelName: '掌握' },
-                            { name: 'Cloudflare / CI', level: 65, levelName: '掌握' }
+                            { name: '多重免疫荧光', level: 75, levelName: '掌握' },
+                            { name: '组织学验证', level: 72, levelName: '掌握' },
+                            { name: '免疫指标检测', level: 70, levelName: '掌握' }
+                        ]
+                    },
+                    {
+                        name: '蛋白表达与检测',
+                        icon: 'ri-test-tube-line',
+                        items: [
+                            { name: '毕赤酵母分泌表达', level: 75, levelName: '掌握' },
+                            { name: '表达体系构建与优化', level: 70, levelName: '掌握' },
+                            { name: 'ELISA 检测', level: 70, levelName: '掌握' }
+                        ]
+                    },
+                    {
+                        name: '计算与生物信息',
+                        icon: 'ri-bar-chart-box-fill',
+                        items: [
+                            { name: '单细胞转录组分析', level: 80, levelName: '熟练' },
+                            { name: '数据预处理与结果验证', level: 78, levelName: '熟练' },
+                            { name: '肿瘤微环境生信分析', level: 72, levelName: '掌握' }
                         ]
                     }
                 ]);
 
-                // ===== 项目 =====
+                // ===== 研究方向（一句话概括，不写未发表细节） =====
                 const projects = ref([
+                    {
+                        icon: 'ri-heart-pulse-line',
+                        title: '肿瘤免疫与糖基化',
+                        desc: '围绕糖基化修饰与肿瘤免疫逃逸开展机制研究，为当前主线课题。',
+                        tags: ['细胞生物学', '肿瘤免疫'],
+                        metrics: [
+                            { value: '主线课题', label: '类型' },
+                            { value: '进行中', label: '状态' }
+                        ]
+                    },
+                    {
+                        icon: 'ri-test-tube-line',
+                        title: '重组蛋白表达平台',
+                        desc: '搭建毕赤酵母分泌表达平台，用于重组蛋白制备。',
+                        tags: ['蛋白表达', '平台建设'],
+                        metrics: [
+                            { value: '平台建设', label: '类型' },
+                            { value: '进行中', label: '状态' }
+                        ]
+                    },
+                    {
+                        icon: 'ri-bar-chart-box-fill',
+                        title: '单细胞数据分析',
+                        desc: '参与单细胞转录组模型合作研究，负责数据预处理与结果验证。',
+                        tags: ['单细胞转录组', '生物信息'],
+                        metrics: [
+                            { value: '合作研究', label: '类型' },
+                            { value: '进行中', label: '状态' }
+                        ]
+                    },
                     {
                         icon: 'ri-global-fill',
                         title: 'zaur.cn',
-                        desc: '你现在看到的这个站。Vue 3 单页、纯静态、零构建，托管在 Cloudflare Pages 上，推一次 Git 就上线。',
+                        desc: '你现在看到的这个站。Vue 3 单页、纯静态、零构建，推一次 Git 就上线。',
                         tags: ['Vue 3', 'Cloudflare Pages', 'Static Site'],
                         metrics: [
                             { value: '0 构建', label: '部署方式' },
                             { value: '¥0', label: '服务器成本' }
-                        ]
-                    },
-                    {
-                        icon: 'ri-book-read-fill',
-                        title: '文献与笔记工作流',
-                        desc: '把文献收集、标注和笔记归档串成一条半自动流程，减少在重复整理上花的时间。',
-                        tags: ['Python', 'Automation', 'LLM API'],
-                        metrics: [
-                            { value: '进行中', label: '状态' },
-                            { value: '自用', label: '当前阶段' }
-                        ]
-                    },
-                    {
-                        icon: 'ri-terminal-box-fill',
-                        title: '数据分析脚本集',
-                        desc: '日常处理实验与公开数据用到的脚本片段，按场景分类放在 GitHub 上，方便复用和回溯。',
-                        tags: ['Python', 'R', 'Snippets'],
-                        metrics: [
-                            { value: '持续更新', label: '状态' },
-                            { value: 'MIT', label: '开源协议' }
                         ]
                     }
                 ]);
 
                 // ===== 统计数据 =====
                 const stats = ref([
+                    { value: '4.0', label: 'GPA / 4.0' },
                     { value: '2021', label: '入读中山大学' },
-                    { value: 'SYSU', label: '本硕均在中大' },
-                    { value: '∞', label: '好奇心' },
+                    { value: '1', label: '已发表论文' },
                     { value: '', label: '访客数', id: 'busuanzi_value_site_uv' }
                 ]);
 
@@ -409,7 +418,7 @@
 
                 // ===== 打字效果 =====
                 const typeWriter = () => {
-                    const texts = ['Hello, World', '生命科学 × 代码', '中山大学生命科学学院', 'Stay Curious, Keep Building'];
+                    const texts = ['Hello, World', '细胞生物学 × 肿瘤免疫', '中山大学生命科学学院', 'Stay Curious, Keep Building'];
                     let textIndex = 0, charIndex = 0, isDeleting = false;
 
                     const type = () => {
