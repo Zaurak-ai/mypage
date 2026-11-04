@@ -4,15 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zaurak | Zaur</title>
+    <title>Zaurak</title>
     <meta name="description" content="Zaurak，中山大学生命科学学院细胞生物学方向硕士在读。研究围绕肿瘤免疫与蛋白糖基化，兼做单细胞转录组数据分析。">
-    <meta name="keywords" content="Zaurak,Zaur,中山大学,生命科学学院,细胞生物学,肿瘤免疫,单细胞转录组">
+    <meta name="keywords" content="Zaurak,中山大学,生命科学学院,细胞生物学,肿瘤免疫,单细胞转录组,信息科学">
     <meta name="author" content="Zaurak">
     <meta name="theme-color" content="#0d1117">
     <link rel="canonical" href="https://zaur.cn/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://zaur.cn/">
-    <meta property="og:title" content="Zaurak | Zaur">
+    <meta property="og:title" content="Zaurak">
     <meta property="og:description" content="中山大学生命科学学院硕士在读，细胞生物学方向，关注肿瘤免疫与糖基化修饰。">
     <meta property="og:image" content="https://zaur.cn/static/img/avatar.png">
     <meta name="twitter:card" content="summary">
@@ -30,7 +30,7 @@
         <div class="app-container">
             <!-- 导航栏 -->
             <nav class="navbar">
-                <div class="nav-brand">&lt;/&gt; {{ site.name }}</div>
+                <div class="nav-brand">{{ site.name }}</div>
                 <div class="nav-links">
                     <a v-for="link in navLinks" :key="link.id" :href="'#' + link.id">{{ link.title }}</a>
                 </div>
@@ -82,7 +82,11 @@
                     </div>
                     <div class="quote-box">
                         <i class="ri-double-quotes-l"></i>
-                        <p>{{ hitokoto }}</p>
+                        <div class="quote-content" :key="quoteIndex">
+                            <p class="quote-text">{{ currentQuote.zh }}</p>
+                            <p class="quote-original">{{ currentQuote.en }}</p>
+                            <p class="quote-author">— {{ currentQuote.author }}<span v-if="currentQuote.source">，{{ currentQuote.source }}</span></p>
+                        </div>
                     </div>
                 </section>
 
@@ -168,14 +172,6 @@
                     </div>
                 </section>
 
-                <!-- Poetry -->
-                <section id="poetry" class="section section-poetry" :class="{ visible: visibleSections.poetry }">
-                    <div class="poetry-box">
-                        <i class="ri-quill-pen-line"></i>
-                        <p>{{ poetry }}</p>
-                    </div>
-                </section>
-
                 <!-- Links -->
                 <section id="links" class="section" :class="{ visible: visibleSections.links }">
                     <div class="section-header">
@@ -219,8 +215,6 @@
                 <div class="footer-bottom">
                     <p class="copyright-main">&copy; {{ currentYear }} {{ site.name }} · All Rights Reserved</p>
                     <p class="copyright-sub">
-                        <span>Powered by Vue 3</span>
-                        <span class="divider">|</span>
                         <span><a href="https://github.com/zaurak-ai" target="_blank" rel="noopener noreferrer">GitHub</a></span>
                         <span class="divider">|</span>
                         <span>Made with <i class="ri-heart-fill"></i> in China</span>
@@ -254,8 +248,8 @@
             setup() {
                 // ===== 站点配置 =====
                 const site = reactive({
-                    name: 'Zaur',
-                    slogan: '细胞生物学 × 肿瘤免疫'
+                    name: 'Zaurak',
+                    slogan: '生命科学 × 信息科学'
                 });
 
                 // ===== 导航链接 =====
@@ -335,12 +329,13 @@
                         ]
                     },
                     {
-                        name: '计算与生物信息',
+                        name: '生物信息与计算工具',
                         icon: 'ri-bar-chart-box-fill',
                         items: [
-                            { name: '单细胞转录组分析', level: 80, levelName: '熟练' },
-                            { name: '数据预处理与结果验证', level: 78, levelName: '熟练' },
-                            { name: '肿瘤微环境生信分析', level: 72, levelName: '掌握' }
+                            { name: '单细胞转录组与生信分析', level: 80, levelName: '掌握' },
+                            { name: 'Bash', level: 78, levelName: '熟练' },
+                            { name: 'GitHub', level: 78, levelName: '熟练' },
+                            { name: 'Cloudflare', level: 70, levelName: '掌握' }
                         ]
                     }
                 ]);
@@ -424,21 +419,46 @@
                     { name: 'Cloudflare', icon: 'ri-cloud-fill', url: 'https://dash.cloudflare.com/', desc: '域名与部署' }
                 ]);
 
+                // ===== 名人引言（生科 / 计算交叉，均附可查出处） =====
+                const quotes = ref([
+                    {
+                        zh: '若无演化之光，生物学中的一切都无法理解。',
+                        en: 'Nothing in Biology Makes Sense Except in the Light of Evolution.',
+                        author: 'Theodosius Dobzhansky',
+                        source: 'American Biology Teacher, 1973'
+                    },
+                    {
+                        zh: '科学的进步依赖新技术、新发现与新思想，而且大致是这个顺序。',
+                        en: 'Progress in science depends on new techniques, new discoveries and new ideas, probably in that order.',
+                        author: 'Sydney Brenner',
+                        source: '1980 · 2002 年诺贝尔生理学或医学奖得主'
+                    },
+                    {
+                        zh: '机器能否思考，和潜艇能否游泳一样，是个不相干的问题。',
+                        en: 'The question of whether Machines Can Think is about as relevant as the question of whether Submarines Can Swim.',
+                        author: 'Edsger W. Dijkstra',
+                        source: 'EWD898, The threats to computing science, 1984'
+                    }
+                ]);
+                const quoteIndex = ref(0);
+                const currentQuote = computed(() => quotes.value[quoteIndex.value]);
+                const rotateQuotes = () => {
+                    setInterval(() => { quoteIndex.value = (quoteIndex.value + 1) % quotes.value.length; }, 9000);
+                };
+
                 // ===== 动态数据 =====
                 const typedText = ref('');
-                const hitokoto = ref('保持好奇，慢慢来。');
-                const poetry = ref('行到水穷处，坐看云起时。');
                 const currentYear = computed(() => new Date().getFullYear());
 
                 // ===== 可见区域状态 =====
                 const visibleSections = reactive({
                     about: false, experience: false, skills: false, projects: false,
-                    stats: false, poetry: false, links: false
+                    stats: false, links: false
                 });
 
                 // ===== 打字效果 =====
                 const typeWriter = () => {
-                    const texts = ['Hello, World', '细胞生物学 × 肿瘤免疫', '中山大学生命科学学院', 'Stay Curious, Keep Building'];
+                    const texts = ['Hello, World', '生命科学 × 信息科学', '中山大学生命科学学院', 'Stay Curious, Keep Building'];
                     let textIndex = 0, charIndex = 0, isDeleting = false;
 
                     const type = () => {
@@ -651,43 +671,13 @@
                     sel.addRange(range);
                 };
 
-                // ===== 加载外部数据（全部带超时与兜底） =====
-                const loadExternalData = () => {
-                    // 一言：4s 未返回则中断，保留兜底文案
-                    const ctrl = new AbortController();
-                    const t1 = setTimeout(() => ctrl.abort(), 4000);
-                    fetch('https://v1.hitokoto.cn', { signal: ctrl.signal })
-                        .then(r => { if (!r.ok) throw new Error('hitokoto ' + r.status); return r.json(); })
-                        .then(d => {
-                            if (d && d.hitokoto) hitokoto.value = d.hitokoto + ' —— ' + (d.from || '');
-                        })
-                        .catch(() => { /* 保留兜底文案 */ })
-                        .finally(() => clearTimeout(t1));
-
-                    // 今日诗词：脚本加载失败或 4s 无结果均保留兜底诗句
-                    let poetrySettled = false;
-                    const t2 = setTimeout(() => { poetrySettled = true; }, 4000);
-                    const js = document.createElement('script');
-                    js.src = 'https://sdk.jinrishici.com/v2/browser/jinrishici.js';
-                    js.onerror = () => { poetrySettled = true; clearTimeout(t2); };
-                    js.onload = () => {
-                        try {
-                            jinrishici.load(r => {
-                                const content = r && r.data && r.data.content;
-                                if (content && !poetrySettled) poetry.value = content;
-                                poetrySettled = true;
-                                clearTimeout(t2);
-                            });
-                        } catch (err) { poetrySettled = true; clearTimeout(t2); }
-                    };
-                    document.body.appendChild(js);
-                };
+                // 全站不依赖任何外部接口
 
                 onMounted(() => {
                     typeWriter();
                     initParticles();
                     initScrollObserver();
-                    loadExternalData();
+                    rotateQuotes();
 
                     // 弹窗关闭：点击外部 / Esc / 滚动 / 缩放
                     document.addEventListener('click', () => { if (popup.value) closePopup(); });
@@ -699,7 +689,7 @@
 
                     // 标签页切换
                     document.addEventListener('visibilitychange', () => {
-                        document.title = document.hidden ? '(๑•́ ₃•̀) 页面走丢了' : `${profile.name} | ${site.name}`;
+                        document.title = document.hidden ? '(๑•́ ₃•̀) 页面走丢了' : site.name;
                     });
 
                     console.log(`%c⚡ ${site.name} — ${site.slogan}`, 'color:#58a6ff;font-size:16px;font-weight:bold');
@@ -707,8 +697,8 @@
 
                 return {
                     site, navLinks, profile, socialLinks, about, skills, projects,
-                    experience, stats, resourceLinks, typedText, hitokoto, poetry,
-                    currentYear, visibleSections,
+                    experience, stats, resourceLinks, typedText,
+                    quotes, quoteIndex, currentQuote, currentYear, visibleSections,
                     popup, copied, copyFailed, copyBtn, onSocial, copyValue, selectValue
                 };
             }

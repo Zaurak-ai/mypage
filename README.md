@@ -29,8 +29,9 @@ npm run dev      # 起在 http://localhost:3000
 | `experience` | 教育 / 工作经历时间线 |
 | `skills` | 技术栈分组和熟练度 |
 | `projects` | 项目卡片 |
-| `stats` | 中间那排统计数字 |
+| `stats` | 中间那排统计数字（访客数为静态展示值） |
 | `resourceLinks` | 底部的资源卡片 |
+| `quotes` | 名人引言（中文译句、英文原句、作者、出处），每 9 秒轮换 |
 
 改完刷新就能看到，不需要构建。
 
@@ -77,7 +78,7 @@ npm run dev      # 起在 http://localhost:3000
 
 ## 说明
 
-- **外部接口**：仅剩一言与今日诗词，均有 4 秒超时与静态兜底文案，失败不影响页面显示。访客数是 `stats` 中的静态展示值（50），已移除不蒜子第三方计数脚本。删掉 `loadExternalData()` 即可让全站完全离线。
+- **零外部请求**：一言、今日诗词、不蒜子等第三方接口均已移除。引言改为 `quotes` 中的本地名人语录（Dobzhansky 1973、Sydney Brenner 1980、Dijkstra EWD898 1984），访客数是 `stats` 中的静态展示值。
 - **图标字体已本地化**：`static/css/remixicon.css` + `static/fonts/remixicon.woff2|woff`，不再请求 jsDelivr。
 - 没有备案，走的是 Cloudflare 的境外节点，国内访问速度会有波动。
 
