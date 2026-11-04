@@ -178,12 +178,17 @@ body {
 .tech-category h3 { font-size: 0.92rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0; display: flex; align-items: center; gap: 0.5rem; }
 .tech-category h3 i { color: var(--accent-secondary); font-size: 1rem; }
 .tech-desc { font-size: 0.75rem; color: var(--text-muted); margin: 0.35rem 0 0.9rem; }
-.tech-items { display: flex; flex-direction: column; gap: 0.55rem; }
-.tech-item { display: grid; grid-template-columns: 120px 1fr 40px; align-items: center; gap: 0.7rem; }
-.tech-name { font-size: 0.85rem; color: var(--text-secondary); }
-.tech-bar { height: 4px; background: rgba(255, 255, 255, 0.07); border-radius: 3px; overflow: hidden; }
-.tech-progress { height: 100%; width: 0; background: var(--accent-gradient); border-radius: 3px; transition: width 0.8s ease-out; }
-.tech-level { font-size: 0.72rem; color: var(--text-muted); text-align: right; font-weight: 500; }
+.tech-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.tech-tag {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.02);
+    transition: border-color 0.2s, color 0.2s;
+}
+.tech-tag:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ===== Projects ===== */
 .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
@@ -321,7 +326,6 @@ body {
     .avatar-container { width: 90px; height: 90px; }
     .avatar { width: 82px; height: 82px; }
     .links-grid { grid-template-columns: 1fr; }
-    .tech-item { grid-template-columns: 110px 1fr 40px; }
 }
 
 /* ===== Scrollbar ===== */

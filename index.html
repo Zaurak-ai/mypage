@@ -127,16 +127,8 @@
                                 <h3><i :class="category.icon"></i> {{ category.name }}</h3>
                             </div>
                             <p class="tech-desc">{{ category.desc }}</p>
-                            <div class="tech-items">
-                                <div v-for="item in category.items" :key="item.name" class="tech-item"
-                                    :data-level="item.level">
-                                    <span class="tech-name">{{ item.name }}</span>
-                                    <div class="tech-bar">
-                                        <div class="tech-progress"
-                                            :style="{ width: visibleSections.skills ? item.level + '%' : 0 }"></div>
-                                    </div>
-                                    <span class="tech-level">{{ item.levelName }}</span>
-                                </div>
+                            <div class="tech-tags">
+                                <span v-for="item in category.items" :key="item" class="tech-tag">{{ item }}</span>
                             </div>
                         </div>
                     </div>
@@ -308,46 +300,27 @@
                         desc: '连续三年获中山大学优秀学生奖学金（2021–2024）；院级优秀毕业论文；两项大学生创新创业项目优秀结题；本科期间担任班长兼副团支书。' }
                 ]);
 
-                // ===== 技能（按「构建 → 检测 → 平台 → 计算」组织，进度条为示意） =====
+                // ===== 技能（按「构建 → 检测 → 平台 → 计算」分类平铺，不做量化评级） =====
                 const skills = ref([
                     {
                         index: '01', name: '分子与细胞实验', icon: 'ri-flask-fill',
                         desc: '从构建到验证的基础实验能力',
-                        items: [
-                            { name: '分子克隆', level: 85, levelName: '熟练' },
-                            { name: '细胞培养与稳转株筛选', level: 82, levelName: '熟练' },
-                            { name: '流式细胞术', level: 80, levelName: '熟练' },
-                            { name: '蛋白稳定性实验', level: 75, levelName: '掌握' }
-                        ]
+                        items: ['分子克隆', '细胞培养与稳转株筛选', '流式细胞术', '蛋白稳定性实验']
                     },
                     {
                         index: '02', name: '检测与成像', icon: 'ri-microscope-line',
                         desc: '蛋白与组织层面的信号读取',
-                        items: [
-                            { name: 'Western blot', level: 82, levelName: '熟练' },
-                            { name: '多重免疫荧光', level: 75, levelName: '掌握' },
-                            { name: '组织学验证', level: 72, levelName: '掌握' },
-                            { name: 'ELISA 检测', level: 72, levelName: '掌握' }
-                        ]
+                        items: ['Western blot', '多重免疫荧光', '组织学验证', 'ELISA 检测']
                     },
                     {
                         index: '03', name: '表达平台与模型', icon: 'ri-test-tube-line',
                         desc: '重组表达体系与体内模型的搭建',
-                        items: [
-                            { name: '毕赤酵母分泌表达', level: 75, levelName: '掌握' },
-                            { name: '表达体系构建与优化', level: 72, levelName: '掌握' },
-                            { name: '动物模型构建', level: 70, levelName: '掌握' }
-                        ]
+                        items: ['毕赤酵母分泌表达', '表达体系构建与优化', '动物模型构建']
                     },
                     {
                         index: '04', name: '计算与工具', icon: 'ri-bar-chart-box-fill',
                         desc: '数据分析与工程化工具',
-                        items: [
-                            { name: '单细胞转录组与生信分析', level: 80, levelName: '掌握' },
-                            { name: 'Bash', level: 78, levelName: '熟练' },
-                            { name: 'GitHub', level: 78, levelName: '熟练' },
-                            { name: 'Cloudflare', level: 70, levelName: '掌握' }
-                        ]
+                        items: ['单细胞转录组与生信分析', 'Bash', 'GitHub', 'Cloudflare']
                     }
                 ]);
 
