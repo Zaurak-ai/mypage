@@ -6,6 +6,6 @@
     "dev": "npx serve . -p 3000"
   },
   "keywords": ["homepage", "personal-website", "vue3"],
-  "author": "Zaur",
-  "license": "MIT"
+  "author": "Zaurak",
+  "license": "Apache-2.0"
 }

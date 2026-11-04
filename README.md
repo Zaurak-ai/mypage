@@ -42,7 +42,7 @@ npm run dev      # 起在 http://localhost:3000
 
 ## 隐私约定（公开主页，务必遵守）
 
-本仓库会部署为公开可访问的站点。更新内容时，以下字段**不要**写入 `index.html`：
+本仓库会部署为公开可访问的站点。显示名统一使用化名 `Zaurak`，当前不展示真实姓名。更新内容时，以下字段**不要**写入 `index.html`：
 
 - 真实姓名、性别、年龄、政治面貌、籍贯/常住地、身份证号、手机号、家庭地址、私人邮箱
 - 语言考试分数、具体课程分数与学分、本科 GPA（主页只展示硕士 `GPA 4.0 / 4.0`，见 `experience` 与 `stats`）
@@ -77,10 +77,12 @@ npm run dev      # 起在 http://localhost:3000
 
 ## 说明
 
-- **外部接口全部带超时与兜底**：一言 4 秒、今日诗词 4 秒（初始值即为固定兜底文案，不会卡在「加载中...」）、不蒜子访客数 5 秒未写入则自动移除该项。三者失败都不影响页面正常显示。
-- **图标字体已本地化**：`static/css/remixicon.css` + `static/fonts/remixicon.woff2|woff`，不再请求 jsDelivr。全站唯一的外部请求就是上面三个可选接口，删掉 `loadExternalData()` 里的对应段落即可完全离线。
+- **外部接口**：仅剩一言与今日诗词，均有 4 秒超时与静态兜底文案，失败不影响页面显示。访客数是 `stats` 中的静态展示值（50），已移除不蒜子第三方计数脚本。删掉 `loadExternalData()` 即可让全站完全离线。
+- **图标字体已本地化**：`static/css/remixicon.css` + `static/fonts/remixicon.woff2|woff`，不再请求 jsDelivr。
 - 没有备案，走的是 Cloudflare 的境外节点，国内访问速度会有波动。
 
 ## License
 
-[MIT](LICENSE) — 基于 [quietseek/home](https://github.com/quietseek/home) 改造。
+本项目采用 [Apache License 2.0](LICENSE)，版权与归属声明见 [NOTICE](NOTICE)。
+
+页面骨架源自 [quietseek/home](https://github.com/quietseek/home)（MIT）。MIT 允许再许可，但要求保留原始版权声明与许可文本，因此全文保留在 [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md)。Remix Icon v3.5.0 同样采用 Apache-2.0，与本项目主协议一致。

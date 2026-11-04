@@ -4,15 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>maxmrgg-ai | Zaur</title>
-    <meta name="description" content="maxmrgg-ai，中山大学生命科学学院细胞生物学方向硕士在读。研究围绕肿瘤免疫与蛋白糖基化，兼做单细胞转录组数据分析。">
-    <meta name="keywords" content="maxmrgg-ai,Zaur,中山大学,生命科学学院,细胞生物学,肿瘤免疫,单细胞转录组">
-    <meta name="author" content="maxmrgg-ai">
+    <title>Zaurak | Zaur</title>
+    <meta name="description" content="Zaurak，中山大学生命科学学院细胞生物学方向硕士在读。研究围绕肿瘤免疫与蛋白糖基化，兼做单细胞转录组数据分析。">
+    <meta name="keywords" content="Zaurak,Zaur,中山大学,生命科学学院,细胞生物学,肿瘤免疫,单细胞转录组">
+    <meta name="author" content="Zaurak">
     <meta name="theme-color" content="#0d1117">
     <link rel="canonical" href="https://zaur.cn/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://zaur.cn/">
-    <meta property="og:title" content="maxmrgg-ai | Zaur">
+    <meta property="og:title" content="Zaurak | Zaur">
     <meta property="og:description" content="中山大学生命科学学院硕士在读，细胞生物学方向，关注肿瘤免疫与糖基化修饰。">
     <meta property="og:image" content="https://zaur.cn/static/img/avatar.png">
     <meta name="twitter:card" content="summary">
@@ -269,7 +269,7 @@
 
                 // ===== 个人信息（仅用化名，不写入真实姓名等身份字段） =====
                 const profile = reactive({
-                    name: 'maxmrgg-ai',
+                    name: 'Zaurak',
                     avatar: 'static/img/avatar.png',
                     title: '中山大学生命科学学院 · 细胞生物学硕士在读',
                     bio: '本硕均就读于中山大学（2021–2025 本科 / 2025– 硕士），细胞生物学方向。研究围绕肿瘤免疫与糖基化修饰展开，同时承担单细胞转录组的数据分析工作。'
@@ -289,7 +289,7 @@
 
                 // ===== 关于我（脱敏后的学术概览） =====
                 const about = reactive({
-                    intro: '我是 maxmrgg-ai，中山大学生命科学学院细胞生物学方向学术型硕士在读。本科与硕士阶段都在中大度过，研究集中在肿瘤免疫与糖基化修饰，平时也负责单细胞转录组数据的预处理与结果验证。这里放一份简要履历、研究方向和联系方式。',
+                    intro: '我是 Zaurak，中山大学生命科学学院细胞生物学方向学术型硕士在读，本科也就读于中山大学。研究集中在肿瘤免疫与糖基化修饰，平时也负责单细胞转录组数据的预处理与结果验证。这里放一份简要履历、研究方向和联系方式。',
                     cards: [
                         { icon: 'ri-microscope-line', title: '细胞生物学', desc: '硕士阶段主修方向，本硕均在中山大学生命科学学院接受系统训练。' },
                         { icon: 'ri-shield-check-line', title: '肿瘤免疫', desc: '关注糖基化修饰与肿瘤免疫逃逸，围绕主线课题开展机制研究。' },
@@ -297,12 +297,12 @@
                     ]
                 });
 
-                // ===== 教育经历（仅保留学位、时间与公开荣誉） =====
+                // ===== 教育经历（学位、专业、绩点与公开荣誉） =====
                 const experience = ref([
                     { date: '2025.09 – 2028.06（预计）', title: '细胞生物学 · 学术型硕士', company: '中山大学 · 生命科学学院',
-                        desc: '硕士 GPA 4.0 / 4.0；获中山大学研究生二等奖助金（2025）；以第七作者发表论文于 Molecular Therapy（2026）。' },
-                    { date: '2021.09 – 2025.06', title: '本科', company: '中山大学 · 生命科学学院',
-                        desc: '连续三年获中山大学优秀学生奖学金（2021–2024）；院级优秀毕业论文；两项大学生创新创业项目优秀结题。' }
+                        desc: '专业：细胞生物学｜硕士 GPA 4.0 / 4.0；获中山大学研究生二等奖助金（2025）；以第七作者发表论文于 Molecular Therapy（2026）。' },
+                    { date: '2021.09 – 2025.06', title: '生物技术 · 本科', company: '中山大学 · 生命科学学院',
+                        desc: '专业：生物技术｜本科 GPA 3.7 / 4.0；连续三年获中山大学优秀学生奖学金（2021–2024）；院级优秀毕业论文；两项大学生创新创业项目优秀结题；本科期间担任班长兼副团支书。' }
                 ]);
 
                 // ===== 技能（按简历归类，进度条为示意） =====
@@ -351,9 +351,29 @@
                         icon: 'ri-heart-pulse-line',
                         title: '肿瘤免疫与糖基化',
                         desc: '围绕糖基化修饰与肿瘤免疫逃逸开展机制研究，为当前主线课题。',
-                        tags: ['细胞生物学', '肿瘤免疫'],
+                        tags: ['肿瘤免疫', '糖基化修饰'],
                         metrics: [
                             { value: '主线课题', label: '类型' },
+                            { value: '进行中', label: '状态' }
+                        ]
+                    },
+                    {
+                        icon: 'ri-virus-line',
+                        title: '肿瘤休眠与复发模型',
+                        desc: '构建双报告动物模型，用于肿瘤细胞体内示踪与静止状态识别。',
+                        tags: ['动物模型', '肿瘤生物学'],
+                        metrics: [
+                            { value: '模型构建', label: '类型' },
+                            { value: '进行中', label: '状态' }
+                        ]
+                    },
+                    {
+                        icon: 'ri-bar-chart-box-fill',
+                        title: '肿瘤微环境与单细胞分析',
+                        desc: '参与单细胞转录组模型合作研究，负责数据预处理与结果验证。',
+                        tags: ['单细胞转录组', '生物信息'],
+                        metrics: [
+                            { value: '合作研究', label: '类型' },
                             { value: '进行中', label: '状态' }
                         ]
                     },
@@ -368,13 +388,13 @@
                         ]
                     },
                     {
-                        icon: 'ri-bar-chart-box-fill',
-                        title: '单细胞数据分析',
-                        desc: '参与单细胞转录组模型合作研究，负责数据预处理与结果验证。',
-                        tags: ['单细胞转录组', '生物信息'],
+                        icon: 'ri-microscope-line',
+                        title: '本科创新创业项目',
+                        desc: '围绕肿瘤微环境开展的两项大学生创新创业项目，均获优秀结题。',
+                        tags: ['肿瘤微环境', '本科科研'],
                         metrics: [
-                            { value: '合作研究', label: '类型' },
-                            { value: '进行中', label: '状态' }
+                            { value: '2 项', label: '项目数' },
+                            { value: '优秀结题', label: '结果' }
                         ]
                     },
                     {
@@ -389,12 +409,12 @@
                     }
                 ]);
 
-                // ===== 统计数据 =====
+                // ===== 统计数据（访客数为静态展示值，不依赖第三方计数） =====
                 const stats = ref([
-                    { value: '4.0', label: 'GPA / 4.0' },
+                    { value: '4.0', label: '硕士 GPA / 4.0' },
+                    { value: '3.7', label: '本科 GPA / 4.0' },
                     { value: '2021', label: '入读中山大学' },
-                    { value: '1', label: '已发表论文' },
-                    { value: '', label: '访客数', id: 'busuanzi_value_site_uv' }
+                    { value: '50', label: '访客数' }
                 ]);
 
                 // ===== 资源链接 =====
@@ -661,20 +681,6 @@
                         } catch (err) { poetrySettled = true; clearTimeout(t2); }
                     };
                     document.body.appendChild(js);
-
-                    // 访客统计：脚本失败或 5s 仍未写入，都移除该项，避免留下空数字
-                    const bs = document.createElement('script');
-                    bs.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
-                    bs.async = true;
-                    const dropVisitorStat = () => {
-                        const el = document.getElementById('busuanzi_value_site_uv');
-                        if (el && !el.textContent.trim()) {
-                            stats.value = stats.value.filter(s => s.id !== 'busuanzi_value_site_uv');
-                        }
-                    };
-                    const t3 = setTimeout(dropVisitorStat, 5000);
-                    bs.onerror = () => { clearTimeout(t3); dropVisitorStat(); };
-                    document.body.appendChild(bs);
                 };
 
                 onMounted(() => {
