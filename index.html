@@ -5,20 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>maxmrgg-ai | Zaur</title>
-    <meta name="description" content="maxmrgg-ai 的个人主页 —— 写代码，做东西，把想法变成能跑起来的样子。">
-    <meta name="keywords" content="maxmrgg-ai,Zaur,个人主页,独立开发者">
+    <meta name="description" content="maxmrgg-ai，中山大学生命科学学院硕士研究生。本硕均就读于中山大学（2021–2025 / 2025–），关注生命科学与计算、AI 的交叉，这里是我的个人主页。">
+    <meta name="keywords" content="maxmrgg-ai,Zaur,中山大学,生命科学学院,研究生,生物信息,个人主页">
     <meta name="author" content="maxmrgg-ai">
     <meta name="theme-color" content="#0d1117">
     <link rel="canonical" href="https://zaur.cn/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://zaur.cn/">
     <meta property="og:title" content="maxmrgg-ai | Zaur">
-    <meta property="og:description" content="写代码，做东西，把想法变成能跑起来的样子。">
+    <meta property="og:description" content="中山大学生命科学学院研究生，本硕均就读于中山大学。关注生命科学与计算、AI 的交叉。">
     <meta property="og:image" content="https://zaur.cn/static/img/avatar.png">
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" href="static/img/avatar.png">
+    <link rel="stylesheet" href="static/css/remixicon.css">
     <link rel="stylesheet" href="static/css/index.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
 </head>
 
 <body>
@@ -48,9 +48,14 @@
                     <p class="subtitle">{{ profile.title }}</p>
                     <p class="bio">{{ profile.bio }}</p>
                     <div class="social-links">
-                        <a v-for="social in socialLinks" :key="social.name" :href="social.url" target="_blank"
+                        <a v-for="social in socialLinks" :key="social.key"
+                            :href="social.popup ? '#' : social.url"
+                            :target="social.popup ? null : '_blank'"
+                            :rel="social.popup ? null : 'noopener noreferrer'"
                             class="social-link" :title="social.tip || social.name"
-                            @click="onSocial(social, $event)">
+                            :aria-haspopup="social.popup ? 'dialog' : null"
+                            :aria-expanded="social.popup ? (popup && popup.key === social.key) : null"
+                            @click.stop="onSocial(social, $event)">
                             <i :class="social.icon"></i>
                         </a>
                     </div>
@@ -78,6 +83,26 @@
                     <div class="quote-box">
                         <i class="ri-double-quotes-l"></i>
                         <p>{{ hitokoto }}</p>
+                    </div>
+                </section>
+
+                <!-- Experience / Education -->
+                <section id="experience" class="section" :class="{ visible: visibleSections.experience }">
+                    <div class="section-header">
+                        <i class="ri-graduation-cap-line"></i>
+                        <h2>Education</h2>
+                        <span class="section-line"></span>
+                    </div>
+                    <div class="timeline">
+                        <div v-for="(item, index) in experience" :key="index" class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">{{ item.date }}</div>
+                                <h3>{{ item.title }}</h3>
+                                <p class="timeline-company">{{ item.company }}</p>
+                                <p class="timeline-desc">{{ item.desc }}</p>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -179,8 +204,13 @@
                     <div class="footer-contact">
                         <h4>Connect</h4>
                         <div class="contact-items">
-                            <a v-for="social in socialLinks" :key="social.name" :href="social.url" target="_blank"
-                                @click="onSocial(social, $event)">
+                            <a v-for="social in socialLinks" :key="social.key"
+                                :href="social.popup ? '#' : social.url"
+                                :target="social.popup ? null : '_blank'"
+                                :rel="social.popup ? null : 'noopener noreferrer'"
+                                :aria-haspopup="social.popup ? 'dialog' : null"
+                                :aria-expanded="social.popup ? (popup && popup.key === social.key) : null"
+                                @click.stop="onSocial(social, $event)">
                                 <i :class="social.icon"></i> {{ social.name }}
                             </a>
                         </div>
@@ -191,32 +221,47 @@
                     <p class="copyright-sub">
                         <span>Powered by Vue 3</span>
                         <span class="divider">|</span>
-                        <span><a href="https://github.com/" target="_blank">GitHub</a></span>
+                        <span><a href="https://github.com/zaurak-ai" target="_blank" rel="noopener noreferrer">GitHub</a></span>
                         <span class="divider">|</span>
                         <span>Made with <i class="ri-heart-fill"></i> in China</span>
                     </p>
                 </div>
             </footer>
 
-            <div v-if="toast" class="copy-toast">{{ toast }}</div>
+            <div v-if="popup" class="contact-popover" :class="{ above: popup.above }"
+                :style="{ left: popup.x + 'px', top: popup.y + 'px' }"
+                role="dialog" :aria-label="popup.label" @click.stop>
+                <div class="popover-label">{{ popup.label }}</div>
+                <code class="popover-value" @click="selectValue($event)">{{ popup.value }}</code>
+                <div class="popover-actions">
+                    <button ref="copyBtn" type="button" class="popover-copy" @click="copyValue(popup.value)">
+                        <i :class="copied ? 'ri-check-line' : (copyFailed ? 'ri-error-warning-line' : 'ri-file-copy-line')"></i>
+                        {{ copyFailed ? '请手动复制' : (copied ? '已复制' : '复制') }}
+                    </button>
+                    <a v-if="popup.mailto" :href="popup.mailto" class="popover-mail">
+                        <i class="ri-send-plane-line"></i> 写邮件
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 
     <script src="static/js/vue.global.prod.js"></script>
     <script>
-        const { createApp, ref, reactive, onMounted, computed } = Vue;
+        const { createApp, ref, reactive, onMounted, computed, nextTick } = Vue;
 
         createApp({
             setup() {
                 // ===== 站点配置 =====
                 const site = reactive({
                     name: 'Zaur',
-                    slogan: '互联网上的一块自留地'
+                    slogan: '生命科学 × 代码'
                 });
 
                 // ===== 导航链接 =====
                 const navLinks = ref([
                     { id: 'about', title: '关于' },
+                    { id: 'experience', title: '经历' },
                     { id: 'skills', title: '技术栈' },
                     { id: 'projects', title: '项目' },
                     { id: 'contact', title: '联系' }
@@ -226,65 +271,77 @@
                 const profile = reactive({
                     name: 'maxmrgg-ai',
                     avatar: 'static/img/avatar.png',
-                    title: '写代码，做东西，把想法变成能跑起来的样子',
-                    bio: '你好，我是 maxmrgg-ai。Zaur 是我给自己留的一块地方，放正在做的东西、一些想法，以及能找到我的方式。'
+                    title: '中山大学生命科学学院 · 硕士研究生',
+                    bio: '本硕都在中山大学（2021–2025 本科，2025– 硕士）。专业在生命科学这一侧，业余常跑到代码、数据和 AI 这一侧。这里是我在互联网上的一块自留地。'
                 });
 
-                // ===== 社交链接 =====
+                // ===== 联系方式（带弹窗展示，不再直接跳邮件客户端） =====
                 const socialLinks = ref([
-                    { name: 'GitHub', icon: 'ri-github-fill', url: 'https://github.com/maxmrgg-ai' },
-                    { name: 'iCloud 邮箱', icon: 'ri-mail-fill', url: 'mailto:maxmrgg@icloud.com', tip: 'maxmrgg@icloud.com' },
-                    { name: '域名邮箱', icon: 'ri-mail-send-fill', url: 'mailto:maxmrgg@zaur.cn', tip: 'maxmrgg@zaur.cn' },
-                    { name: '微信', icon: 'ri-wechat-fill', url: '#', tip: '点击复制微信号 Zaurac', copy: 'Zaurac' }
+                    { key: 'github', name: 'GitHub', icon: 'ri-github-fill',
+                        url: 'https://github.com/zaurak-ai', tip: 'GitHub · zaurak-ai' },
+                    { key: 'mail-primary', name: '主邮箱', icon: 'ri-mail-fill', tip: '点击查看主邮箱',
+                        popup: { label: '主要邮箱 · iCloud', value: 'zaurak.ai@icloud.com', mailto: 'mailto:zaurak.ai@icloud.com' } },
+                    { key: 'mail-secondary', name: '备用邮箱', icon: 'ri-mail-send-fill', tip: '点击查看备用邮箱',
+                        popup: { label: '备用邮箱 · 域名邮箱', value: 'zaurak@zaur.cn', mailto: 'mailto:zaurak@zaur.cn' } },
+                    { key: 'wechat', name: '微信', icon: 'ri-wechat-fill', tip: '点击查看微信号',
+                        popup: { label: '微信号', value: 'Zaurac' } }
                 ]);
 
                 // ===== 关于我 =====
                 const about = reactive({
-                    intro: '你好，我是 maxmrgg-ai。平时写代码、做点小东西，对 AI 和自动化尤其上心 —— 凡是要重复做的事，我总想让它自己跑起来。这个站用来记录我在做什么，也方便你找到我。',
+                    intro: '我是 maxmrgg-ai，中山大学生命科学学院研究生。本科四年（2021–2025）和现在的硕士阶段（2025–）都在中大度过。专业训练在生命科学一侧，兴趣却常常跑到计算与工具这一侧 —— 习惯用代码把重复的数据整理、文献管理和分析流程自动化，也关注 AI 能给生命科学带来什么实际改变。这个站放我的简介、正在做的东西和联系方式。',
                     cards: [
-                        { icon: 'ri-code-s-slash-fill', title: '写代码', desc: '从几行脚本到完整的小产品都愿意动手，能跑起来比讲得漂亮更重要。' },
-                        { icon: 'ri-sparkling-fill', title: '折腾 AI', desc: '关注大模型能怎么真正落地，把模型能力接进日常工作流里，而不是停在聊天框。' },
-                        { icon: 'ri-lightbulb-fill', title: '做东西', desc: '从自己真实遇到的麻烦出发，先做个能用的最小版本，再一点点打磨。' },
-                        { icon: 'ri-book-open-fill', title: '记下来', desc: '踩过的坑和学到的东西会写成笔记，方便以后回头翻，也顺手分享给需要的人。' }
+                        { icon: 'ri-flask-line', title: '生命科学', desc: '本硕均就读于中山大学生命科学学院，接受系统的生物学训练。' },
+                        { icon: 'ri-code-s-slash-fill', title: '数据与代码', desc: '用 Python / R 处理和分析数据，把重复流程写成脚本，能自动的就不手动。' },
+                        { icon: 'ri-sparkling-fill', title: 'AI 工具', desc: '关注大模型与生物数据的结合，尝试把 AI 接进文献整理和日常研究流程。' },
+                        { icon: 'ri-book-open-fill', title: '记录分享', desc: '把踩过的坑和读到的东西记下来，方便回头翻，也顺手分享。' }
                     ]
                 });
 
-                // ===== 技术栈 =====
+                // ===== 教育经历 =====
+                const experience = ref([
+                    { date: '2025 – 至今', title: '硕士研究生', company: '中山大学 · 生命科学学院',
+                        desc: '继续在生命科学学院攻读硕士学位，本硕均就读于中山大学。' },
+                    { date: '2021 – 2025', title: '本科', company: '中山大学 · 生命科学学院',
+                        desc: '本科四年完成生命科学专业训练，期间逐渐把编程与数据分析变成第二工具箱。' }
+                ]);
+
+                // ===== 技术栈（按生科 + 计算方向整理，可按实际情况调整） =====
                 const skills = ref([
                     {
-                        name: '前端',
+                        name: '编程与脚本',
                         icon: 'ri-code-s-fill',
                         items: [
-                            { name: 'HTML / CSS', level: 85, levelName: '熟练' },
-                            { name: 'JavaScript', level: 80, levelName: '熟练' },
-                            { name: 'Vue / React', level: 70, levelName: '掌握' }
+                            { name: 'Python', level: 80, levelName: '熟练' },
+                            { name: 'R', level: 65, levelName: '掌握' },
+                            { name: 'Shell / Bash', level: 70, levelName: '掌握' }
                         ]
                     },
                     {
-                        name: '后端',
-                        icon: 'ri-leaf-fill',
+                        name: '数据分析',
+                        icon: 'ri-bar-chart-box-fill',
                         items: [
-                            { name: 'Node.js', level: 80, levelName: '熟练' },
-                            { name: 'Python', level: 75, levelName: '熟练' },
-                            { name: 'Go', level: 60, levelName: '掌握' }
+                            { name: '统计与可视化', level: 75, levelName: '熟练' },
+                            { name: 'Pandas / Tidyverse', level: 70, levelName: '掌握' },
+                            { name: '组学数据处理', level: 60, levelName: '在学' }
                         ]
                     },
                     {
-                        name: '数据',
-                        icon: 'ri-database-fill',
+                        name: '生命科学',
+                        icon: 'ri-flask-fill',
                         items: [
-                            { name: 'MySQL', level: 75, levelName: '熟练' },
-                            { name: 'Redis', level: 70, levelName: '掌握' },
-                            { name: 'SQLite / Postgres', level: 65, levelName: '掌握' }
+                            { name: '分子生物学实验', level: 75, levelName: '熟练' },
+                            { name: '文献检索与整理', level: 80, levelName: '熟练' },
+                            { name: '生物信息基础', level: 60, levelName: '在学' }
                         ]
                     },
                     {
                         name: '工具与部署',
                         icon: 'ri-tools-fill',
                         items: [
-                            { name: 'Git', level: 85, levelName: '熟练' },
-                            { name: 'Docker', level: 70, levelName: '掌握' },
-                            { name: 'Cloudflare / CI', level: 70, levelName: '掌握' }
+                            { name: 'Git / GitHub', level: 75, levelName: '熟练' },
+                            { name: 'Linux', level: 65, levelName: '掌握' },
+                            { name: 'Cloudflare / CI', level: 65, levelName: '掌握' }
                         ]
                     }
                 ]);
@@ -297,15 +354,15 @@
                         desc: '你现在看到的这个站。Vue 3 单页、纯静态、零构建，托管在 Cloudflare Pages 上，推一次 Git 就上线。',
                         tags: ['Vue 3', 'Cloudflare Pages', 'Static Site'],
                         metrics: [
-                            { value: '220KB', label: '整站体积' },
+                            { value: '0 构建', label: '部署方式' },
                             { value: '¥0', label: '服务器成本' }
                         ]
                     },
                     {
-                        icon: 'ri-sparkling-fill',
-                        title: 'AI 小工具',
-                        desc: '把大模型接进日常重复劳动里的小工具集 —— 整理信息、批量处理、自动摘要，能自己跑的就不手动做。',
-                        tags: ['LLM API', 'Python', 'Automation'],
+                        icon: 'ri-book-read-fill',
+                        title: '文献与笔记工作流',
+                        desc: '把文献收集、标注和笔记归档串成一条半自动流程，减少在重复整理上花的时间。',
+                        tags: ['Python', 'Automation', 'LLM API'],
                         metrics: [
                             { value: '进行中', label: '状态' },
                             { value: '自用', label: '当前阶段' }
@@ -313,9 +370,9 @@
                     },
                     {
                         icon: 'ri-terminal-box-fill',
-                        title: '代码片段库',
-                        desc: '平时攒下来的脚本和常用片段，按场景分类放在 GitHub 上，下次遇到同样的问题直接拿来改。',
-                        tags: ['Shell', 'Python', 'Snippets'],
+                        title: '数据分析脚本集',
+                        desc: '日常处理实验与公开数据用到的脚本片段，按场景分类放在 GitHub 上，方便复用和回溯。',
+                        tags: ['Python', 'R', 'Snippets'],
                         metrics: [
                             { value: '持续更新', label: '状态' },
                             { value: 'MIT', label: '开源协议' }
@@ -325,32 +382,34 @@
 
                 // ===== 统计数据 =====
                 const stats = ref([
+                    { value: '2021', label: '入读中山大学' },
+                    { value: 'SYSU', label: '本硕均在中大' },
                     { value: '∞', label: '好奇心' },
-                    { value: '2026', label: '站点上线' },
                     { value: '', label: '访客数', id: 'busuanzi_value_site_uv' }
                 ]);
 
                 // ===== 资源链接 =====
                 const resourceLinks = ref([
-                    { name: 'GitHub', icon: 'ri-github-fill', url: 'https://github.com/', desc: '代码仓库' },
+                    { name: 'GitHub', icon: 'ri-github-fill', url: 'https://github.com/zaurak-ai', desc: '@zaurak-ai' },
+                    { name: '中山大学', icon: 'ri-school-fill', url: 'https://www.sysu.edu.cn/', desc: '本硕母校' },
                     { name: 'Cloudflare', icon: 'ri-cloud-fill', url: 'https://dash.cloudflare.com/', desc: '域名与部署' }
                 ]);
 
                 // ===== 动态数据 =====
                 const typedText = ref('');
-                const hitokoto = ref('加载中...');
-                const poetry = ref('加载中...');
+                const hitokoto = ref('保持好奇，慢慢来。');
+                const poetry = ref('行到水穷处，坐看云起时。');
                 const currentYear = computed(() => new Date().getFullYear());
 
                 // ===== 可见区域状态 =====
                 const visibleSections = reactive({
-                    about: false, skills: false, projects: false,
+                    about: false, experience: false, skills: false, projects: false,
                     stats: false, poetry: false, links: false
                 });
 
                 // ===== 打字效果 =====
                 const typeWriter = () => {
-                    const texts = ['Hello, World', '把想法做成能跑起来的东西', 'Stay Curious, Keep Building', 'Building in Public'];
+                    const texts = ['Hello, World', '生命科学 × 代码', '中山大学生命科学学院', 'Stay Curious, Keep Building'];
                     let textIndex = 0, charIndex = 0, isDeleting = false;
 
                     const type = () => {
@@ -469,44 +528,143 @@
                     });
                 };
 
-                // ===== 复制（微信号等） =====
-                const toast = ref('');
-                const copyText = async (text) => {
-                    try {
-                        await navigator.clipboard.writeText(text);
-                        toast.value = '已复制：' + text;
-                    } catch (e) {
-                        toast.value = text;
+                // ===== 联系方式弹窗 =====
+                const popup = ref(null);
+                const copied = ref(false);
+                const copyFailed = ref(false);
+                const copyBtn = ref(null);
+                let lastTrigger = null;
+
+                const closePopup = (restoreFocus = false) => {
+                    popup.value = null;
+                    copied.value = false;
+                    copyFailed.value = false;
+                    if (restoreFocus && lastTrigger && document.contains(lastTrigger)) {
+                        lastTrigger.focus();
                     }
-                    setTimeout(() => { toast.value = ''; }, 2000);
                 };
+
                 const onSocial = (social, e) => {
-                    if (social.copy) {
-                        e.preventDefault();
-                        copyText(social.copy);
+                    if (!social.popup) { closePopup(); return; }   // 普通外链：关弹窗并放行
+                    e.preventDefault();
+                    if (popup.value && popup.value.key === social.key) {
+                        closePopup(true);                      // 再次点击同一图标 = 关闭
+                        return;
+                    }
+                    lastTrigger = e.currentTarget;
+                    const r = e.currentTarget.getBoundingClientRect();
+                    const W = window.innerWidth, H = window.innerHeight;
+                    const belowSpace = H - r.bottom, aboveSpace = r.top;
+                    const above = belowSpace < 150 && aboveSpace > belowSpace;
+                    const half = Math.min(140, W / 2 - 8);     // 窄屏也保证弹窗不出界
+                    popup.value = {
+                        key: social.key,
+                        label: social.popup.label,
+                        value: social.popup.value,
+                        mailto: social.popup.mailto || null,
+                        x: Math.min(Math.max(r.left + r.width / 2, half), W - half),
+                        y: above ? Math.max(r.top - 10, 10) : r.bottom + 10,
+                        above
+                    };
+                    copied.value = false;
+                    copyFailed.value = false;
+                    nextTick(() => { if (copyBtn.value) copyBtn.value.focus(); });
+                };
+
+                const copyValue = async (text) => {
+                    let ok = false;
+                    // clipboard API 在部分环境会挂起而不 reject，用超时竞速确保能降级
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        try {
+                            ok = await Promise.race([
+                                navigator.clipboard.writeText(text).then(() => true, () => false),
+                                new Promise(res => setTimeout(() => res(false), 1200))
+                            ]);
+                        } catch (err) { ok = false; }
+                    }
+                    if (!ok) {
+                        // 非安全上下文、权限被拒或超时后，降级到 execCommand
+                        try {
+                            const ta = document.createElement('textarea');
+                            ta.value = text;
+                            ta.style.position = 'fixed';
+                            ta.style.opacity = '0';
+                            document.body.appendChild(ta);
+                            ta.select();
+                            ok = document.execCommand('copy');
+                            document.body.removeChild(ta);
+                        } catch (e2) { ok = false; }
+                    }
+                    if (ok) {
+                        copied.value = true;
+                        copyFailed.value = false;
+                        setTimeout(() => { copied.value = false; }, 1800);
+                    } else {
+                        copyFailed.value = true;               // 不让错误只靠颜色传达
+                        nextTick(() => {                       // 自动选中文本，用户可直接 Cmd/Ctrl+C
+                            const el = document.querySelector('.popover-value');
+                            if (el) {
+                                const range = document.createRange();
+                                range.selectNodeContents(el);
+                                const sel = window.getSelection();
+                                sel.removeAllRanges();
+                                sel.addRange(range);
+                            }
+                        });
                     }
                 };
 
-                // ===== 加载外部数据 =====
-                const loadExternalData = () => {
-                    // 一言
-                    fetch('https://v1.hitokoto.cn')
-                        .then(r => r.json())
-                        .then(d => { hitokoto.value = d.hitokoto + ' —— ' + (d.from || ''); })
-                        .catch(() => { hitokoto.value = '代码如诗，人生如歌。'; });
+                const selectValue = (e) => {
+                    const range = document.createRange();
+                    range.selectNodeContents(e.currentTarget);
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                };
 
-                    // 诗词
+                // ===== 加载外部数据（全部带超时与兜底） =====
+                const loadExternalData = () => {
+                    // 一言：4s 未返回则中断，保留兜底文案
+                    const ctrl = new AbortController();
+                    const t1 = setTimeout(() => ctrl.abort(), 4000);
+                    fetch('https://v1.hitokoto.cn', { signal: ctrl.signal })
+                        .then(r => { if (!r.ok) throw new Error('hitokoto ' + r.status); return r.json(); })
+                        .then(d => {
+                            if (d && d.hitokoto) hitokoto.value = d.hitokoto + ' —— ' + (d.from || '');
+                        })
+                        .catch(() => { /* 保留兜底文案 */ })
+                        .finally(() => clearTimeout(t1));
+
+                    // 今日诗词：脚本加载失败或 4s 无结果均保留兜底诗句
+                    let poetrySettled = false;
+                    const t2 = setTimeout(() => { poetrySettled = true; }, 4000);
                     const js = document.createElement('script');
                     js.src = 'https://sdk.jinrishici.com/v2/browser/jinrishici.js';
+                    js.onerror = () => { poetrySettled = true; clearTimeout(t2); };
                     js.onload = () => {
-                        jinrishici.load(r => { poetry.value = r.data.content; });
+                        try {
+                            jinrishici.load(r => {
+                                const content = r && r.data && r.data.content;
+                                if (content && !poetrySettled) poetry.value = content;
+                                poetrySettled = true;
+                                clearTimeout(t2);
+                            });
+                        } catch (err) { poetrySettled = true; clearTimeout(t2); }
                     };
                     document.body.appendChild(js);
 
-                    // 访客统计
+                    // 访客统计：脚本失败或 5s 仍未写入，都移除该项，避免留下空数字
                     const bs = document.createElement('script');
-                    bs.src = '//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+                    bs.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
                     bs.async = true;
+                    const dropVisitorStat = () => {
+                        const el = document.getElementById('busuanzi_value_site_uv');
+                        if (el && !el.textContent.trim()) {
+                            stats.value = stats.value.filter(s => s.id !== 'busuanzi_value_site_uv');
+                        }
+                    };
+                    const t3 = setTimeout(dropVisitorStat, 5000);
+                    bs.onerror = () => { clearTimeout(t3); dropVisitorStat(); };
                     document.body.appendChild(bs);
                 };
 
@@ -515,6 +673,14 @@
                     initParticles();
                     initScrollObserver();
                     loadExternalData();
+
+                    // 弹窗关闭：点击外部 / Esc / 滚动 / 缩放
+                    document.addEventListener('click', () => { if (popup.value) closePopup(); });
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape' && popup.value) closePopup(true);
+                    });
+                    window.addEventListener('scroll', () => { if (popup.value) closePopup(); }, true);
+                    window.addEventListener('resize', () => { if (popup.value) closePopup(); });
 
                     // 标签页切换
                     document.addEventListener('visibilitychange', () => {
@@ -526,8 +692,9 @@
 
                 return {
                     site, navLinks, profile, socialLinks, about, skills, projects,
-                    stats, resourceLinks, typedText, hitokoto, poetry,
-                    currentYear, visibleSections, toast, onSocial
+                    experience, stats, resourceLinks, typedText, hitokoto, poetry,
+                    currentYear, visibleSections,
+                    popup, copied, copyFailed, copyBtn, onSocial, copyValue, selectValue
                 };
             }
         }).mount('#app');

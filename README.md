@@ -2,7 +2,7 @@
 
 Zaur 的个人主页。纯静态单页，Vue 3 + 原生 CSS，无构建步骤。
 
-基于 [quietseek/home](https://github.com/quietseek/home)（MIT）改造：去掉了「工作经历」板块，Vue 改为本地引入，其余文案全部替换。
+基于 [quietseek/home](https://github.com/quietseek/home)（MIT）改造：Vue 与 Remix Icon 均改为本地引入（无 CDN 依赖），恢复「教育经历」板块，联系方式改为点击弹出可复制文本框，其余文案全部替换。
 
 ## 本地预览
 
@@ -26,6 +26,7 @@ npm run dev      # 起在 http://localhost:3000
 | `profile` | 头像、名字、一句话职位、简介 |
 | `socialLinks` | 社交链接（图标名见 [Remix Icon](https://remixicon.com/)） |
 | `about` | 关于我的文案 + 卡片 |
+| `experience` | 教育 / 工作经历时间线 |
 | `skills` | 技术栈分组和熟练度 |
 | `projects` | 项目卡片 |
 | `stats` | 中间那排统计数字 |
@@ -35,7 +36,9 @@ npm run dev      # 起在 http://localhost:3000
 
 头像是 `static/img/avatar.png`（512×512，白底已抠成透明）。要换的话，把源图丢到 `_assets/avatar-src.jpg`，跑 `python3 _assets/make_avatar.py` 会自动裁掉白边并生成透明 PNG。
 
-微信号那一项设了 `copy: 'Zaurac'`，点击图标会复制到剪贴板并弹提示，不会跳转。
+`socialLinks` 中带 `popup` 的项（主邮箱、备用邮箱、微信）点击后**不会**直接跳转，而是弹出一个小文本框显示地址或号码：点「复制」写入剪贴板，邮箱额外提供「写邮件」入口（mailto）。点外部、按 Esc、滚动或缩放窗口都会自动关闭。不带 `popup` 的外链项（GitHub）保持直接跳转。
+
+邮箱与微信号只需改 `socialLinks` 里对应的 `popup.value` 和 `popup.mailto`。
 
 ## 部署到 Cloudflare Pages
 
@@ -60,8 +63,8 @@ npm run dev      # 起在 http://localhost:3000
 
 ## 说明
 
-- 顶部的一句话和中间的古诗词来自 `v1.hitokoto.cn` 和 `jinrishici`，访客数来自 `busuanzi`，都是第三方接口，加载慢也不影响页面显示（有兜底文案）。不需要的话把 `index.html` 里对应的 `fetch` 和 `<section>` 删掉即可。
-- 图标字体 Remix Icon 走 jsDelivr CDN。想彻底去掉外部依赖，把 CSS 和字体下载到 `static/` 下再改 `<head>` 的引用。
+- **外部接口全部带超时与兜底**：一言 4 秒、今日诗词 4 秒（初始值即为固定兜底文案，不会卡在「加载中...」）、不蒜子访客数 5 秒未写入则自动移除该项。三者失败都不影响页面正常显示。
+- **图标字体已本地化**：`static/css/remixicon.css` + `static/fonts/remixicon.woff2|woff`，不再请求 jsDelivr。全站唯一的外部请求就是上面三个可选接口，删掉 `loadExternalData()` 里的对应段落即可完全离线。
 - 没有备案，走的是 Cloudflare 的境外节点，国内访问速度会有波动。
 
 ## License
