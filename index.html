@@ -230,7 +230,7 @@
                 <section id="quotes" class="section" :class="{ visible: visibleSections.quotes }">
                     <div class="section-header">
                         <i class="ri-book-open-line" aria-hidden="true"></i>
-                        <h2>In Their Words</h2>
+                        <h2>How Discovery Happens</h2>
                         <span class="section-line"></span>
                     </div>
                     <div class="quote-box">
@@ -507,26 +507,34 @@
                     { name: 'PubMed', icon: 'ri-article-line', url: 'https://pubmed.ncbi.nlm.nih.gov/', desc: '文献检索' }
                 ]);
 
-                // ===== 名人引言：3 位诺贝尔生理学或医学奖得主，纯英文，每 10 秒轮换 =====
+                // ===== 名人引言：关于「发现如何发生」，纯英文（原句 + 作者），每 8 秒轮换 =====
                 const quotes = ref([
                     {
-                        en: 'One sometimes finds what one is not looking for.',
-                        author: 'Alexander Fleming'
+                        en: 'Discovery consists of seeing what everyone has seen and thinking what nobody has thought.',
+                        author: 'Albert Szent-Györgyi'
                     },
                     {
-                        en: 'If politics is the art of the possible, research is surely the art of the soluble.',
-                        author: 'Peter Medawar'
+                        en: 'The formulation of a problem is often more essential than its solution, which may be merely a matter of mathematical or experimental skill.',
+                        author: 'Albert Einstein'
                     },
                     {
-                        en: 'Progress in science depends on new techniques, new discoveries and new ideas, probably in that order.',
-                        author: 'Sydney Brenner'
+                        en: 'The opposite of a correct statement is a false statement. The opposite of a profound truth may well be another profound truth.',
+                        author: 'Niels Bohr'
+                    },
+                    {
+                        en: 'Imagination is more important than knowledge. Knowledge is limited. Imagination encircles the world.',
+                        author: 'Albert Einstein'
+                    },
+                    {
+                        en: 'As scientists, we know that great progress comes from acknowledging ignorance and from freedom of thought.',
+                        author: 'Richard Feynman'
                     }
                 ]);
                 const quoteIndex = ref(0);
                 const currentQuote = computed(() => quotes.value[quoteIndex.value]);
                 const rotateQuotes = () => {
                     if (reduceMotion) return;   // 减少动效时保持首条，不自动切换
-                    setInterval(() => { quoteIndex.value = (quoteIndex.value + 1) % quotes.value.length; }, 10000);
+                    setInterval(() => { quoteIndex.value = (quoteIndex.value + 1) % quotes.value.length; }, 8000);
                 };
 
                 // ===== 动态数据 =====

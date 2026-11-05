@@ -31,7 +31,7 @@ npm run dev      # 起在 http://localhost:3000
 | `projects` | 项目卡片 |
 | `stats` | 统计数字（与 Education 不重复；访客数为按日期计算的伪计数，见下方说明） |
 | `resourceLinks` | 底部的资源卡片 |
-| `quotes` | 3 位诺贝尔生理学或医学奖得主的英文引言（英文原句 + 作者），作为独立区块位于 Resources 之前，每 10 秒轮换 |
+| `quotes` | 「How Discovery Happens」区块的 5 条英文引言（英文原句 + 作者），位于 Resources 之前，每 8 秒轮换 |
 
 改完刷新就能看到，不需要构建。
 
@@ -111,7 +111,7 @@ python3 _assets/subset_icons.py     # 需要 fonttools + brotli
 ## 说明
 
 - **Vue 版本**：`static/js/vue.global.prod.js` 为 Vue **3.5.45**（global 生产版，2026-11-05 发布），随仓库手动提交。`package.json` 不含 `vue` 依赖，也没有 lockfile，因此**不会自动升级**；升级时从 `https://unpkg.com/vue@<版本>/dist/vue.global.prod.js` 下载并替换该文件，同时同步更新 `THIRD-PARTY-LICENSES.md` 中的版本号。
-- **零外部请求**：一言、今日诗词、不蒜子等第三方接口均已移除。引言为 `quotes` 中 3 条本地英文语录，作者均为诺贝尔生理学或医学奖得主：Alexander Fleming（1945，关于偶然与发现，与其 1945 年诺贝尔宴会演讲主题一致）、Peter Medawar（1960，1964 年 *New Statesman* 书评，后收入《The Art of the Soluble》）、Sydney Brenner（2002，1980 年 Basel「Biology in the 1980s」演讲，此处采用广为流传的简化措辞）。**访客数是伪计数**：以 `VISITOR_EPOCH_DAY`（2026-11-05，第 0 天）为基准，按北京时间每跨一个日历日 +1，所有访客看到同一个值。纯 `Date.now()` 计算，不用 localStorage、不发请求、不采集真实访问；`onMounted` 里每分钟重算，页面开着跨零点也会自动更新。想换起始日，改 `index.html` 里的 `Date.UTC(2026, 10, 5)` 即可（月份从 0 起算）。
+- **零外部请求**：一言、今日诗词、不蒜子等第三方接口均已移除。引言为 `quotes` 中 5 条本地英文语录（内容由站点所有者指定：Albert Szent-Györgyi、Albert Einstein ×2、Niels Bohr、Richard Feynman），区块标题为 `How Discovery Happens`，每 8 秒轮换，页面只显示英文原句与作者，不含译句和出处行。**访客数是伪计数**：以 `VISITOR_EPOCH_DAY`（2026-11-05，第 0 天）为基准，按北京时间每跨一个日历日 +1，所有访客看到同一个值。纯 `Date.now()` 计算，不用 localStorage、不发请求、不采集真实访问；`onMounted` 里每分钟重算，页面开着跨零点也会自动更新。想换起始日，改 `index.html` 里的 `Date.UTC(2026, 10, 5)` 即可（月份从 0 起算）。
 - **图标字体子集化**：只保留 `index.html` 实际用到的 25 个字形，CSS 从 120KB 降到 1.7KB、字体从 333KB 降到约 6KB，完全本地加载、不请求 jsDelivr。完整素材存于 `_assets/remixicon-src/`，生成方式见上文。
 - **字体策略**：正文使用系统字体栈（Mac 苹方 / Windows 微软雅黑 / Linux 思源黑体），零下载、无许可风险；品牌名、序号等少量位置保留等宽字体。没有嵌入任何中文字体文件 —— HarmonyOS Sans 等虽免费商用，但其许可禁止修改、完整文件达 4MB，会抵消性能优化，故不采用。
 - **渐进增强与降级**：`#app` 带 `v-cloak`，Vue 挂载前由 `<head>` 内联的 `[v-cloak]{display:none}` 隐藏未编译模板，杜绝打开时闪现 `{{ }}` 原始值；这段时间显示极简的 `.boot-screen`（品牌名），挂载成功后由脚本移除。Vue 文件用 `<link rel="preload">` 提前下载以缩短等待。入场动画只在 `<head>` 判定 `IntersectionObserver` 可用且未要求减少动效时启用（`.motion-ready`）。禁用 JavaScript、Vue 文件加载失败或初始化抛异常时，会隐藏 `#app`、移除加载占位并显示 `.no-js-fallback` 中的静态简介与联系方式。
