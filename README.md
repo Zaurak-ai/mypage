@@ -31,7 +31,7 @@ npm run dev      # 起在 http://localhost:3000
 | `projects` | 项目卡片 |
 | `stats` | 统计数字（与 Education 不重复；访客数为静态展示值 50） |
 | `resourceLinks` | 底部的资源卡片 |
-| `quotes` | 名人引言：英文原句与作者，每 9 秒轮换 |
+| `quotes` | 3 位诺贝尔生理学或医学奖得主的英文引言（英文原句 + 作者），作为独立区块位于 Resources 之前，每 10 秒轮换 |
 
 改完刷新就能看到，不需要构建。
 
@@ -90,7 +90,7 @@ npm run dev      # 起在 http://localhost:3000
 ## 说明
 
 - **Vue 版本**：`static/js/vue.global.prod.js` 为 Vue **3.5.45**（global 生产版，2026-11-05 发布），随仓库手动提交。`package.json` 不含 `vue` 依赖，也没有 lockfile，因此**不会自动升级**；升级时从 `https://unpkg.com/vue@<版本>/dist/vue.global.prod.js` 下载并替换该文件，同时同步更新 `THIRD-PARTY-LICENSES.md` 中的版本号。
-- **零外部请求**：一言、今日诗词、不蒜子等第三方接口均已移除。引言改为 `quotes` 中的本地名人语录（Dobzhansky 1973、Sydney Brenner 1980、Dijkstra EWD898 1984），访客数是 `stats` 中的静态展示值。
+- **零外部请求**：一言、今日诗词、不蒜子等第三方接口均已移除。引言为 `quotes` 中 3 条本地英文语录，作者均为诺贝尔生理学或医学奖得主：Alexander Fleming（1945，关于偶然与发现，与其 1945 年诺贝尔宴会演讲主题一致）、Peter Medawar（1960，1964 年 *New Statesman* 书评，后收入《The Art of the Soluble》）、Sydney Brenner（2002，1980 年 Basel「Biology in the 1980s」演讲，此处采用广为流传的简化措辞）。访客数是 `stats` 中的静态展示值。
 - **图标字体已本地化**：`static/css/remixicon.css` + `static/fonts/remixicon.woff2|woff`，不再请求 jsDelivr。
 - **渐进增强与降级**：内容默认可见，入场动画只在 `<head>` 判定 `IntersectionObserver` 可用且未要求减少动效时启用（`.motion-ready`）。禁用 JavaScript、Vue 文件加载失败或初始化抛异常时，会隐藏 `#app` 并显示 `.no-js-fallback` 中的静态简介与联系方式。
 - **无障碍**：装饰性图标标记 `aria-hidden`，社交图标有 `aria-label`，英文引言标 `lang="en"`，复制按钮 `aria-live="polite"`，外链带 `rel="noopener noreferrer"`；支持 `prefers-reduced-motion`（跳过粒子、打字机与引言轮换）。窄屏导航改为紧凑换行，不再隐藏。
