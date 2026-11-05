@@ -13,3 +13,7 @@ in THIRD-PARTY-LICENSES.md.
 
 The Remix Icon font and stylesheet (v3.5.0, https://remixicon.com/) are
 licensed under the Apache License, Version 2.0.
+
+The Vue.js global production build (v3.5.45, https://github.com/vuejs/core)
+is licensed under the MIT License; its copyright notice and license text are
+retained in THIRD-PARTY-LICENSES.md.

@@ -80,6 +80,7 @@ npm run dev      # 起在 http://localhost:3000
 
 ## 说明
 
+- **Vue 版本**：`static/js/vue.global.prod.js` 为 Vue **3.5.45**（global 生产版，2026-11-05 发布），随仓库手动提交。`package.json` 不含 `vue` 依赖，也没有 lockfile，因此**不会自动升级**；升级时从 `https://unpkg.com/vue@<版本>/dist/vue.global.prod.js` 下载并替换该文件，同时同步更新 `THIRD-PARTY-LICENSES.md` 中的版本号。
 - **零外部请求**：一言、今日诗词、不蒜子等第三方接口均已移除。引言改为 `quotes` 中的本地名人语录（Dobzhansky 1973、Sydney Brenner 1980、Dijkstra EWD898 1984），访客数是 `stats` 中的静态展示值。
 - **图标字体已本地化**：`static/css/remixicon.css` + `static/fonts/remixicon.woff2|woff`，不再请求 jsDelivr。
 - **渐进增强与降级**：内容默认可见，入场动画只在 `<head>` 判定 `IntersectionObserver` 可用且未要求减少动效时启用（`.motion-ready`）。禁用 JavaScript、Vue 文件加载失败或初始化抛异常时，会隐藏 `#app` 并显示 `.no-js-fallback` 中的静态简介与联系方式。
