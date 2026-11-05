@@ -35,7 +35,7 @@ npm run dev      # 起在 http://localhost:3000
 
 改完刷新就能看到，不需要构建。
 
-**新增图标时**（在 `index.html` 里写了新的 `ri-xxx`）必须重跑一次子集脚本，否则新图标不会显示：
+**新增或删除图标时**（在 `index.html` 里增删 `ri-xxx`）必须重跑一次子集脚本，否则新图标不会显示、或留下多余字形：
 
 ```bash
 python3 _assets/subset_icons.py     # 需要 fonttools + brotli
@@ -52,6 +52,7 @@ python3 _assets/subset_icons.py     # 需要 fonttools + brotli
 | `sitemap.xml` / `robots.txt` | 搜索收录 | 新增页面时 |
 | 页脚 `Updated 2026.11` | 最后更新时间 | 每次改内容后 |
 | `index.html` 中的 JSON-LD | Person 结构化身份数据 | 机构或研究方向变动时 |
+| `static/css/index.css` 的 `font-family` | 系统字体栈 | 想改用嵌入式字体时（注意许可与体积） |
 
 头像是 `static/img/avatar.png`（512×512，白底已抠成透明）。要换的话，把源图丢到 `_assets/avatar-src.jpg`，跑 `python3 _assets/make_avatar.py` 会自动裁掉白边并生成透明 PNG。
 
@@ -109,7 +110,8 @@ python3 _assets/subset_icons.py     # 需要 fonttools + brotli
 
 - **Vue 版本**：`static/js/vue.global.prod.js` 为 Vue **3.5.45**（global 生产版，2026-11-05 发布），随仓库手动提交。`package.json` 不含 `vue` 依赖，也没有 lockfile，因此**不会自动升级**；升级时从 `https://unpkg.com/vue@<版本>/dist/vue.global.prod.js` 下载并替换该文件，同时同步更新 `THIRD-PARTY-LICENSES.md` 中的版本号。
 - **零外部请求**：一言、今日诗词、不蒜子等第三方接口均已移除。引言为 `quotes` 中 3 条本地英文语录，作者均为诺贝尔生理学或医学奖得主：Alexander Fleming（1945，关于偶然与发现，与其 1945 年诺贝尔宴会演讲主题一致）、Peter Medawar（1960，1964 年 *New Statesman* 书评，后收入《The Art of the Soluble》）、Sydney Brenner（2002，1980 年 Basel「Biology in the 1980s」演讲，此处采用广为流传的简化措辞）。访客数是 `stats` 中的静态展示值。
-- **图标字体子集化**：只保留 `index.html` 实际用到的 26 个字形，CSS 从 120KB 降到 1.8KB、字体从 333KB 降到约 6KB，完全本地加载、不请求 jsDelivr。完整素材存于 `_assets/remixicon-src/`，生成方式见上文。
+- **图标字体子集化**：只保留 `index.html` 实际用到的 25 个字形，CSS 从 120KB 降到 1.7KB、字体从 333KB 降到约 6KB，完全本地加载、不请求 jsDelivr。完整素材存于 `_assets/remixicon-src/`，生成方式见上文。
+- **字体策略**：正文使用系统字体栈（Mac 苹方 / Windows 微软雅黑 / Linux 思源黑体），零下载、无许可风险；品牌名、序号等少量位置保留等宽字体。没有嵌入任何中文字体文件 —— HarmonyOS Sans 等虽免费商用，但其许可禁止修改、完整文件达 4MB，会抵消性能优化，故不采用。
 - **渐进增强与降级**：内容默认可见，入场动画只在 `<head>` 判定 `IntersectionObserver` 可用且未要求减少动效时启用（`.motion-ready`）。禁用 JavaScript、Vue 文件加载失败或初始化抛异常时，会隐藏 `#app` 并显示 `.no-js-fallback` 中的静态简介与联系方式。
 - **无障碍**：装饰性图标标记 `aria-hidden`，社交图标有 `aria-label`，英文引言标 `lang="en"`，复制按钮 `aria-live="polite"`，外链带 `rel="noopener noreferrer"`；支持 `prefers-reduced-motion`（跳过粒子、打字机与引言轮换）。窄屏导航改为紧凑换行，不再隐藏。
 - **分享、搜索与打印**：`og:image` 为专用 1200×630 图、`favicon` 为 64×64；`index.html` 内含 Person 结构化数据，`sitemap.xml` / `robots.txt` 供搜索引擎收录。锚点跳转加了 `scroll-margin-top`，不会被固定导航遮住。`@media print` 会切成白底黑字、隐藏粒子与导航、把标题固定为 `Zaurak`、补上联系方式与外链地址。
