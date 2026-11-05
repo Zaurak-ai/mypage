@@ -22,7 +22,7 @@ npm run dev      # 起在 http://localhost:3000
 | 配置对象 | 管什么 |
 | --- | --- |
 | `site` | 站点名、slogan |
-| `navLinks` | 顶部导航（英文，文案与对应区块的小标题逐字一致：`About Me` / `Education` / `Research Skills` / `Research` / `Connect`） |
+| `navLinks` | 顶部导航（英文，文案与对应区块的小标题逐字一致：`About Me` / `Education` / `Skills` / `Research` / `Connect`） |
 | `profile` | 头像、名字、一句话职位、简介 |
 | `socialLinks` | 社交链接（图标名见 [Remix Icon](https://remixicon.com/)；**新增图标后要重跑子集脚本**） |
 | `about` | 关于我的文案 + 卡片 |

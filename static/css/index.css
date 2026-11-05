@@ -174,7 +174,7 @@ body {
 .quote-original { font-size: 1rem; color: var(--text-primary); line-height: 1.7; font-style: italic; }
 .quote-author { font-size: 0.8rem; color: var(--accent); margin-top: 0.65rem; letter-spacing: 0.3px; }
 
-/* ===== Research Skills ===== */
+/* ===== Skills ===== */
 .tech-categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .tech-category {
     background: var(--bg-card);
