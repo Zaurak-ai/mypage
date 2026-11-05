@@ -216,16 +216,6 @@
                     </div>
                 </section>
 
-                <!-- Stats -->
-                <section id="stats" class="section section-stats" :class="{ visible: visibleSections.stats }">
-                    <div class="stats-grid">
-                        <div v-for="stat in stats" :key="stat.label" class="stat-item">
-                            <div class="stat-number">{{ stat.value }}</div>
-                            <div class="stat-label">{{ stat.label }}</div>
-                        </div>
-                    </div>
-                </section>
-
                 <!-- Quotes -->
                 <section id="quotes" class="section" :class="{ visible: visibleSections.quotes }">
                     <div class="section-header">
@@ -238,6 +228,16 @@
                         <div class="quote-content" :key="quoteIndex">
                             <p class="quote-original" lang="en">{{ currentQuote.en }}</p>
                             <p class="quote-author" lang="en">— {{ currentQuote.author }}</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stats -->
+                <section id="stats" class="section section-stats" :class="{ visible: visibleSections.stats }">
+                    <div class="stats-grid">
+                        <div v-for="stat in stats" :key="stat.label" class="stat-item">
+                            <div class="stat-number">{{ stat.value }}</div>
+                            <div class="stat-label">{{ stat.label }}</div>
                         </div>
                     </div>
                 </section>
@@ -544,7 +544,7 @@
                 // ===== 可见区域状态 =====
                 const visibleSections = reactive({
                     about: false, experience: false, skills: false, projects: false,
-                    stats: false, quotes: false, links: false
+                    quotes: false, stats: false, links: false
                 });
 
                 // ===== 打字效果 =====
