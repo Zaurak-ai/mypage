@@ -65,15 +65,16 @@ npm run dev      # 起在 http://localhost:3000
 
    | 字段 | 值 | 说明 |
    | --- | --- | --- |
-   | Production branch | `main` | |
-   | Framework preset | **None** | 选 Vue 会去跑 `npm run build`，本项目没有该脚本 |
-   | Build command | `exit 0` | 无构建步骤；官方 build configuration 建议填 `exit 0` 而非留空，最稳妥 |
-   | Build output directory | `/` | 仓库根目录就是站点根目录 |
-   | Root directory / 环境变量 | 留空 | |
+   | 项目名称 | 随意（`mypage` 即可） | 只决定临时域名 `<项目名>-xxx.pages.dev`，不影响最终 `zaur.cn` |
+   | Production branch / 生产分支 | `main` | |
+   | Framework preset / 框架预设 | **无 / None** | 选 Vue 会去跑 `npm run build`，本项目没有该脚本 |
+   | Build command / 构建命令 | **留空** | 无构建步骤。官方 Git integration 文档明确允许留空；若部署日志报构建失败，再回来填 `exit 0`（官方另一处写法，等价） |
+   | Build output directory / 构建输出目录 | **留空** | 界面左侧已显示 `/` 固定前缀，输入框留空即代表仓库根目录；**不要手填 `/`**，否则会变成 `//`。旧版界面若是普通输入框，填 `/` 或留空都表示根目录 |
+   | 根目录（高级）/ 环境变量（高级） | 保持折叠、不填 | |
 
-   仓库里虽有 `package.json`，但没有 build 脚本也没有 lockfile，不会触发依赖安装。若部署日志出现 `npm install` 相关报错，确认 Build command 是 `exit 0` 即可。
+   仓库里虽有 `package.json`，但没有 build 脚本也没有 lockfile，不会触发依赖安装；留空构建命令时 Cloudflare 会直接上传根目录内容。
 
-   > ⚠️ 输出目录为 `/` 意味着**整个仓库根目录会被当作网站根目录上传**，`README.md`、`LICENSE`、`NOTICE`、`package.json`、`_assets/` 都会成为公开 URL（如 `zaur.cn/README.md`）。目前仓库内无敏感信息，但以后不要把私密文件放进仓库根目录。
+   > ⚠️ 输出目录指向仓库根目录意味着**整个仓库根目录会被当作网站根目录上传**，`README.md`、`LICENSE`、`NOTICE`、`package.json`、`_assets/` 都会成为公开 URL（如 `zaur.cn/README.md`）。目前仓库内无敏感信息，但以后不要把私密文件放进仓库根目录。
 
 4. **Save and Deploy** —— 约 1 分钟后会拿到 `<项目名>.pages.dev` 临时地址。**先打开这个地址确认页面正常**，再绑域名。
 5. 进项目 → **Custom domains** → **Set up a domain** → 填 `zaur.cn` → Continue。
