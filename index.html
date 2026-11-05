@@ -15,9 +15,27 @@
     <meta property="og:url" content="https://zaur.cn/">
     <meta property="og:title" content="Zaurak">
     <meta property="og:description" content="中山大学生命科学学院硕士在读，细胞生物学方向，关注肿瘤免疫与糖基化修饰。">
-    <meta property="og:image" content="https://zaur.cn/static/img/avatar.png">
-    <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/png" href="static/img/avatar.png">
+    <meta property="og:image" content="https://zaur.cn/static/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Zaurak — 中山大学生命科学学院细胞生物学硕士在读">
+    <meta property="og:site_name" content="Zaurak">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="64x64" href="static/img/favicon.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Zaurak",
+        "url": "https://zaur.cn/",
+        "image": "https://zaur.cn/static/img/avatar.png",
+        "jobTitle": "细胞生物学硕士在读",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "中山大学生命科学学院" },
+        "knowsAbout": ["细胞生物学", "肿瘤免疫", "糖基化修饰", "单细胞转录组", "生物信息学"],
+        "sameAs": ["https://github.com/zaurak-ai"]
+    }
+    </script>
     <link rel="stylesheet" href="static/css/remixicon.css">
     <link rel="stylesheet" href="static/css/index.css">
     <noscript><style>#app{display:none!important}.no-js-fallback{display:block!important}</style></noscript>
@@ -242,6 +260,11 @@
                                 <i :class="social.icon" aria-hidden="true"></i> {{ social.name }}
                             </a>
                         </div>
+                        <p class="print-contact">
+                            <template v-for="social in socialLinks" :key="social.key">
+                                <span v-if="social.popup">{{ social.popup.value }}&nbsp; </span>
+                            </template>
+                        </p>
                     </div>
                 </div>
                 <div class="footer-bottom">
@@ -250,6 +273,8 @@
                         <span><a href="https://github.com/zaurak-ai" target="_blank" rel="noopener noreferrer">GitHub</a></span>
                         <span class="divider">|</span>
                         <span>Made with <i class="ri-heart-fill" aria-hidden="true"></i> in China</span>
+                        <span class="divider">|</span>
+                        <span>Updated 2026.11</span>
                     </p>
                 </div>
             </footer>
@@ -444,7 +469,7 @@
                 const resourceLinks = ref([
                     { name: 'GitHub', icon: 'ri-github-fill', url: 'https://github.com/zaurak-ai', desc: '@zaurak-ai' },
                     { name: '中山大学', icon: 'ri-school-fill', url: 'https://www.sysu.edu.cn/', desc: '本硕母校' },
-                    { name: 'Cloudflare', icon: 'ri-cloud-fill', url: 'https://dash.cloudflare.com/', desc: '域名与部署' }
+                    { name: 'PubMed', icon: 'ri-article-line', url: 'https://pubmed.ncbi.nlm.nih.gov/', desc: '文献检索' }
                 ]);
 
                 // ===== 名人引言：3 位诺贝尔生理学或医学奖得主，纯英文，每 10 秒轮换 =====
@@ -512,10 +537,12 @@
                     if (!ctx) return;
                     let particles = [];
                     let mouse = { x: null, y: null };
+                    let mobile = window.innerWidth < 768;
 
                     const resize = () => {
                         canvas.width = window.innerWidth;
                         canvas.height = window.innerHeight;
+                        mobile = window.innerWidth < 768;
                     };
                     resize();
                     window.addEventListener('resize', resize);
@@ -537,23 +564,27 @@
                             if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
                             if (mouse.x !== null && mouse.y !== null) {
                                 const dx = mouse.x - this.x, dy = mouse.y - this.y;
-                                const d = Math.sqrt(dx * dx + dy * dy);
-                                if (d < 150) { this.x -= dx * 0.01; this.y -= dy * 0.01; }
+                                if (dx * dx + dy * dy < 22500) {
+                                    this.x -= dx * 0.01; this.y -= dy * 0.01;
+                                }
                             }
                         }
                         draw() {
                             ctx.beginPath();
                             ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
                             ctx.fillStyle = `rgba(${this.color}, 0.8)`;
-                            ctx.shadowBlur = 10;
-                            ctx.shadowColor = `rgba(${this.color}, 0.5)`;
+                            if (!mobile) {
+                                ctx.shadowBlur = 10;
+                                ctx.shadowColor = `rgba(${this.color}, 0.5)`;
+                            }
                             ctx.fill();
                             ctx.shadowBlur = 0;
                         }
                     }
 
                     const init = () => {
-                        const count = Math.min(80, Math.floor(canvas.width * canvas.height / 15000));
+                        const count = Math.min(mobile ? 40 : 80,
+                            Math.floor(canvas.width * canvas.height / (mobile ? 30000 : 15000)));
                         for (let i = 0; i < count; i++) particles.push(new Particle());
                     };
 

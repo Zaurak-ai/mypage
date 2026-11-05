@@ -104,20 +104,9 @@ body {
 @keyframes fadeUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
 
 .avatar-container { position: relative; width: 110px; height: 110px; margin: 0 auto 1.5rem; }
-.avatar-ring {
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    background: var(--accent-gradient);
-    animation: spin 12s linear infinite;
-    opacity: 0.5;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-.avatar-ring::before { content: ''; position: absolute; inset: 2px; border-radius: 50%; background: var(--bg-primary); }
 .avatar { position: relative; width: 102px; height: 102px; border-radius: 50%; object-fit: cover; z-index: 1; }
 
 .title { font-size: 2.2rem; font-weight: 600; margin-bottom: 0.5rem; min-height: 2.8rem; letter-spacing: 0.5px; }
-.title-text { background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .cursor { -webkit-text-fill-color: var(--accent); animation: blink 1s step-end infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
@@ -143,7 +132,7 @@ body {
 .main-content { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
 
 /* ===== Section（渐进增强：默认可见，仅在确认观察器可用后才启用入场动画） ===== */
-.section { margin-bottom: 3rem; }
+.section { margin-bottom: 3rem; scroll-margin-top: 72px; }
 .motion-ready .section { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
 .motion-ready .section.visible { opacity: 1; transform: translateY(0); }
 .section-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.25rem; }
@@ -226,7 +215,7 @@ body {
 .project-desc { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 0.7rem; line-height: 1.65; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.7rem; }
 .project-tags span {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     padding: 0.2rem 0.55rem;
     background: rgba(88, 166, 255, 0.12);
     border: 1px solid var(--border-accent);
@@ -236,7 +225,7 @@ body {
 .project-metrics { display: flex; gap: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--border); }
 .metric { display: flex; flex-direction: column; }
 .metric-value { font-size: 0.9rem; font-weight: 600; color: var(--accent); }
-.metric-label { font-size: 0.68rem; color: var(--text-muted); }
+.metric-label { font-size: 0.75rem; color: var(--text-muted); }
 
 /* ===== Timeline ===== */
 .timeline { position: relative; padding-left: 1.5rem; }
@@ -267,7 +256,7 @@ body {
 .timeline-company { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.4rem; }
 .timeline-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 0.6rem; }
 .timeline-gpa, .timeline-major {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     padding: 0.16rem 0.6rem;
     border-radius: 999px;
     border: 1px solid var(--border-accent);
@@ -301,10 +290,10 @@ body {
 .link-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .link-card i { color: var(--accent); font-size: 1.2rem; margin-bottom: 0.35rem; }
 .link-card span { font-size: 0.88rem; color: var(--text-primary); font-weight: 500; }
-.link-card p { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; }
+.link-card p { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
 
 /* ===== Footer ===== */
-.footer { border-top: 1px solid var(--border); margin-top: 2.5rem; padding: 2rem 1.5rem 1.5rem; }
+.footer { border-top: 1px solid var(--border); margin-top: 2.5rem; padding: 2rem 1.5rem 1.5rem; scroll-margin-top: 72px; }
 .footer-content { display: flex; justify-content: space-between; max-width: 960px; margin: 0 auto 1.5rem; }
 .footer-info h3 { font-size: 1rem; color: var(--accent); margin-bottom: 0.3rem; }
 .footer-info p { font-size: 0.82rem; color: var(--text-muted); }
@@ -314,11 +303,11 @@ body {
 .contact-items a:hover { color: var(--accent); }
 .footer-bottom { text-align: center; padding-top: 1rem; border-top: 1px solid var(--border); }
 .copyright-main { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.4rem; }
-.copyright-sub { font-size: 0.72rem; color: var(--text-muted); display: flex; justify-content: center; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.copyright-sub { font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: center; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .copyright-sub .divider { opacity: 0.3; }
 .copyright-sub a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
 .copyright-sub a:hover { color: var(--accent); }
-.copyright-sub i { color: #f85149; font-size: 0.7rem; }
+.copyright-sub i { color: #f85149; font-size: 0.75rem; }
 
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
@@ -361,6 +350,51 @@ body {
         transition-duration: 0.01ms !important;
     }
     .motion-ready .section { opacity: 1 !important; transform: none !important; }
+}
+
+/* ===== Print（学术主页常被打印或另存为 PDF） ===== */
+.print-contact { display: none; }
+@media print {
+    @page { margin: 16mm; }
+    html { font-size: 11pt; scroll-behavior: auto; }
+    body { background: #fff !important; color: #111 !important; }
+    #particles, .glow-orb, .navbar, .no-js-fallback, .contact-popover,
+    .cursor, .social-links, .section-header i, .project-header i,
+    .quote-box > i, .footer-bottom { display: none !important; }
+    .hero { min-height: auto; padding: 0 0 1rem; }
+    .hero-content { animation: none !important; }
+    .avatar-container { width: 72px; height: 72px; margin: 0 0 0.6rem; }
+    .avatar { width: 68px; height: 68px; }
+    .title { font-size: 18pt; min-height: 0; }
+    .title span { display: none !important; }
+    .title::before { content: 'Zaurak'; font-size: 18pt; font-weight: 600; color: #111 !important; }
+    .main-content { max-width: none; padding: 0; }
+    .section, .footer { margin-bottom: 1rem; scroll-margin-top: 0; }
+    .motion-ready .section { opacity: 1 !important; transform: none !important; }
+    .about-card, .tech-category, .project-card, .timeline-content,
+    .section-stats, .link-card, .quote-box {
+        background: #fff !important; border: 1px solid #bbb !important;
+        box-shadow: none !important; break-inside: avoid;
+    }
+    .bio, .subtitle, .about-intro p, .about-card p, .project-desc,
+    .timeline-desc, .tech-desc, .metric-label, .stat-label, .link-card p,
+    .timeline-company, .copyright-main, .copyright-sub { color: #333 !important; }
+    .stat-number, .metric-value, .quote-author, .timeline-date,
+    .section-header h2, .project-header h3, .about-card h3,
+    .tech-category h3, .timeline-content h3 {
+        color: #111 !important; -webkit-text-fill-color: #111 !important;
+        background: none !important;
+    }
+    .tech-tag, .project-tags span, .timeline-gpa, .timeline-major {
+        background: #fff !important; color: #333 !important; border-color: #bbb !important;
+    }
+    .section-line { background: #bbb !important; }
+    a { color: #111 !important; text-decoration: underline; }
+    .main-content a[href^="http"]::after,
+    .footer a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; }
+    .print-contact { display: block !important; font-size: 9pt; color: #333 !important; margin-top: 0.4rem; }
+    h1, h2, h3 { break-after: avoid-page; }
+    .about-card, .project-card, .timeline-item, .tech-category, .link-card { break-inside: avoid; }
 }
 
 /* ===== Scrollbar ===== */
