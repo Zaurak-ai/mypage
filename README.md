@@ -59,24 +59,32 @@ npm run dev      # 起在 http://localhost:3000
 
 仓库为 `Zaurak-ai/mypage`（私有）。确保本地改动已推送后：
 
-1. Cloudflare 控制台 → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
-2. 在 GitHub 授权页允许访问该私有仓库
+1. Cloudflare 控制台 → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**
+2. 选 GitHub 并授权。这一步装的是 **Cloudflare Pages 的 GitHub App**（与 WorkBuddy 无关）；授权范围选 *Only select repositories* → 勾 `Zaurak-ai/mypage`，然后 **Install & Authorize** → **Begin setup**。私有仓库官方支持。
 3. 选中仓库，构建配置这样填：
 
-   | 字段 | 值 |
-   | --- | --- |
-   | Framework preset | None |
-   | Build command | （留空） |
-   | Build output directory | `/` |
+   | 字段 | 值 | 说明 |
+   | --- | --- | --- |
+   | Production branch | `main` | |
+   | Framework preset | **None** | 选 Vue 会去跑 `npm run build`，本项目没有该脚本 |
+   | Build command | `exit 0` | 无构建步骤；官方 build configuration 建议填 `exit 0` 而非留空，最稳妥 |
+   | Build output directory | `/` | 仓库根目录就是站点根目录 |
+   | Root directory / 环境变量 | 留空 | |
 
-4. **Save and Deploy** —— 完成后会拿到一个 `xxx.pages.dev` 的临时地址
-5. 进项目 → **Custom domains** → 填 `zaur.cn`
+   仓库里虽有 `package.json`，但没有 build 脚本也没有 lockfile，不会触发依赖安装。若部署日志出现 `npm install` 相关报错，确认 Build command 是 `exit 0` 即可。
 
-   域名已经在 Cloudflare 上，DNS 记录和 SSL 证书会自动配好，不用手动加记录。
+   > ⚠️ 输出目录为 `/` 意味着**整个仓库根目录会被当作网站根目录上传**，`README.md`、`LICENSE`、`NOTICE`、`package.json`、`_assets/` 都会成为公开 URL（如 `zaur.cn/README.md`）。目前仓库内无敏感信息，但以后不要把私密文件放进仓库根目录。
 
-之后每次 `git push` 大约 30 秒自动上线。
+4. **Save and Deploy** —— 约 1 分钟后会拿到 `<项目名>.pages.dev` 临时地址。**先打开这个地址确认页面正常**，再绑域名。
+5. 进项目 → **Custom domains** → **Set up a domain** → 填 `zaur.cn` → Continue。
 
-想连 www 一起用，再加一条 `www.zaur.cn`，然后在 Cloudflare 的 **Rules → Redirect Rules** 里把 www 301 到根域名。
+   `zaur.cn` 已是同一 Cloudflare 账号下的 zone（NS 已指向 Cloudflare），Cloudflare 会自动创建 CNAME 记录（裸域走 CNAME flattening）并签发证书，**不用手动加记录**。
+
+   > ⚠️ 不要反过来先去 DNS 里手动加 CNAME 指向 `*.pages.dev` —— 官方明确说明：未先在 Pages 里关联域名就手动加记录，会导致 **522 错误**。另外，若 `zaur.cn` 已有旧的 A/CNAME 记录，先到 DNS Records 里删掉再绑。
+
+   证书签发可能要几分钟；SSL/TLS 加密模式建议 **Full (strict)**，用 Flexible 可能出现重定向循环。
+
+之后每次 `git push` 约 30 秒自动上线。想连 www 一起用，再加一条 `www.zaur.cn`，然后在 Cloudflare 的 **Rules → Redirect Rules** 里把 www 301 到根域名。
 
 ## 说明
 
