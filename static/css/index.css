@@ -89,7 +89,7 @@ body {
 }
 .nav-brand { font-weight: 600; font-size: 1.05rem; letter-spacing: 0.14em; color: var(--accent); font-family: 'SF Mono', monospace; }
 .nav-links { display: flex; gap: 1.8rem; }
-.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 700; transition: color 0.2s; }
 .nav-links a:hover { color: var(--accent); }
 
 /* ===== Hero ===== */
@@ -340,8 +340,9 @@ body {
     .links-grid { grid-template-columns: 1fr; }
     .nav-links { gap: 0.55rem; }
     .nav-links a { font-size: 0.75rem; }
-    /* 窄屏导航与品牌换成两行，navbar 约 63px，锚点偏移需留出余量 */
-    .section, .footer { scroll-margin-top: 84px; }
+    /* 窄屏导航与品牌换成两行（320px 下导航还会再换一行），
+       navbar 最高约 86px，锚点偏移需留出余量 */
+    .section, .footer { scroll-margin-top: 100px; }
     .no-js-fallback { margin: 6rem 1rem; padding: 1.4rem; }
 }
 
@@ -362,7 +363,7 @@ body {
     @page { margin: 16mm; }
     html { font-size: 11pt; scroll-behavior: auto; }
     body { background: #fff !important; color: #111 !important; }
-    #particles, .glow-orb, .navbar, .no-js-fallback, .contact-popover,
+    #particles, .glow-orb, .navbar, .no-js-fallback, .boot-screen, .contact-popover,
     .cursor, .social-links, .section-header i, .project-header i,
     .quote-box > i, .footer-bottom { display: none !important; }
     .hero { min-height: auto; padding: 0 0 1rem; }

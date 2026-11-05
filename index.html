@@ -36,10 +36,27 @@
         "sameAs": ["https://github.com/zaurak-ai"]
     }
     </script>
+    <link rel="preload" as="script" href="static/js/vue.global.prod.js">
     <link rel="stylesheet" href="static/css/remixicon.css">
-    <link rel="stylesheet" href="static/css/index.css">
-    <noscript><style>#app{display:none!important}.no-js-fallback{display:block!important}</style></noscript>
-    <style>.vue-failed #app{display:none}.vue-failed .no-js-fallback{display:block}</style>
+    <link rel="stylesheet" href="static/css/index.css?v=20261105b">
+    <noscript><style>#app,.boot-screen{display:none!important}.no-js-fallback{display:block!important}</style></noscript>
+    <style>
+        /* Vue 挂载前隐藏未编译模板，杜绝 {{ }} 原始值闪现 */
+        [v-cloak] { display: none !important; }
+        .vue-failed #app { display: none; }
+        .vue-failed .no-js-fallback { display: block; }
+        .vue-failed .boot-screen { display: none !important; }
+        .boot-screen {
+            position: fixed; inset: 0; z-index: 1;
+            display: flex; align-items: center; justify-content: center;
+            background: #0d1117;
+        }
+        .boot-name {
+            font-family: 'SF Mono', ui-monospace, monospace;
+            font-size: 1.3rem; font-weight: 600; letter-spacing: 0.14em;
+            color: #58a6ff;
+        }
+    </style>
     <script>
         // 首次绘制前判定：仅在观察器可用且未要求减少动效时启用入场动画
         try {
@@ -63,7 +80,10 @@
         <p class="fallback-hint">当前环境无法运行页面脚本，以上为静态简要信息。</p>
     </div>
 
-    <div id="app">
+    <!-- Vue 挂载期间的极简占位，挂载完成后由脚本移除 -->
+    <div class="boot-screen" aria-hidden="true"><span class="boot-name">Zaurak</span></div>
+
+    <div id="app" v-cloak>
         <canvas id="particles" aria-hidden="true"></canvas>
         <div class="glow-orb orb-1" aria-hidden="true"></div>
         <div class="glow-orb orb-2" aria-hidden="true"></div>
@@ -302,6 +322,8 @@
         if (typeof Vue === 'undefined') {
             document.documentElement.classList.remove('motion-ready');
             document.documentElement.classList.add('vue-failed');
+            const missingBoot = document.querySelector('.boot-screen');
+            if (missingBoot) missingBoot.remove();
         } else {
         try {
         const { createApp, ref, reactive, onMounted, computed, nextTick } = Vue;
@@ -771,9 +793,14 @@
                 };
             }
         }).mount('#app');
+        // 挂载完成后移除加载占位（此时 v-cloak 已被 Vue 摘除，内容可见）
+        const bootScreen = document.querySelector('.boot-screen');
+        if (bootScreen) bootScreen.remove();
         } catch (err) {
             document.documentElement.classList.remove('motion-ready');
             document.documentElement.classList.add('vue-failed');
+            const failedBoot = document.querySelector('.boot-screen');
+            if (failedBoot) failedBoot.remove();
             console.error('页面初始化失败：', err);
         }
         }
