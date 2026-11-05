@@ -478,12 +478,26 @@
                     }
                 ]);
 
+                // ===== 伪访客计数（纯日期计算，不采集任何真实访问数据） =====
+                // 以 2026-11-05 为第 0 天，按北京时间（UTC+8）每跨一个日历日 +1。
+                // 所有访客看到同一个值；不使用 localStorage、不发请求、不受刷新影响。
+                const BEIJING_OFFSET = 8 * 3600 * 1000;
+                const DAY_MS = 86400000;
+                const VISITOR_EPOCH_DAY = Math.floor(
+                    (Date.UTC(2026, 10, 5) + BEIJING_OFFSET) / DAY_MS);
+                const visitorCount = ref(0);
+                const updateVisitorCount = () => {
+                    const today = Math.floor((Date.now() + BEIJING_OFFSET) / DAY_MS);
+                    visitorCount.value = Math.max(0, today - VISITOR_EPOCH_DAY);
+                };
+                updateVisitorCount();   // setup 阶段先算好，避免首帧闪 0 再跳
+
                 // ===== 统计数据（绩点已移至 Education，避免重复） =====
-                const stats = ref([
+                const stats = computed(() => [
                     { value: '2025', label: '硕士入学' },
                     { value: '2021', label: '入读中山大学' },
                     { value: '1', label: '已发表论文' },
-                    { value: '50', label: '访客数' }
+                    { value: String(visitorCount.value), label: '访客数' }
                 ]);
 
                 // ===== 资源链接 =====
@@ -773,6 +787,8 @@
                     initParticles();
                     initScrollObserver();
                     rotateQuotes();
+                    // 每分钟重算一次，页面长时间开着跨零点也会自动 +1
+                    setInterval(updateVisitorCount, 60000);
 
                     // 弹窗关闭：点击外部 / Esc / 滚动 / 缩放
                     document.addEventListener('click', () => { if (popup.value) closePopup(); });
