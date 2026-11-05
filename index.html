@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
     <title>Zaurak</title>
     <meta name="description" content="Zaurak，中山大学生命科学学院细胞生物学方向硕士在读。研究围绕肿瘤免疫与蛋白糖基化，兼做单细胞转录组数据分析。">
     <meta name="keywords" content="Zaurak,中山大学,生命科学学院,细胞生物学,肿瘤免疫,单细胞转录组,信息科学">
@@ -19,13 +20,35 @@
     <link rel="icon" type="image/png" href="static/img/avatar.png">
     <link rel="stylesheet" href="static/css/remixicon.css">
     <link rel="stylesheet" href="static/css/index.css">
+    <noscript><style>#app{display:none!important}.no-js-fallback{display:block!important}</style></noscript>
+    <style>.vue-failed #app{display:none}.vue-failed .no-js-fallback{display:block}</style>
+    <script>
+        // 首次绘制前判定：仅在观察器可用且未要求减少动效时启用入场动画
+        try {
+            if ('IntersectionObserver' in window &&
+                !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                document.documentElement.classList.add('motion-ready');
+            }
+        } catch (e) { /* 保持全部可见 */ }
+    </script>
 </head>
 
 <body>
+    <!-- 无 JS 或 Vue 加载失败时的静态兜底（内容遵守隐私约定） -->
+    <div class="no-js-fallback" role="main">
+        <h1>Zaurak</h1>
+        <p>中山大学生命科学学院 · 细胞生物学硕士在读</p>
+        <p>本硕均就读于中山大学（2021–2025 本科 / 2025– 硕士）。研究围绕肿瘤免疫与糖基化修饰，兼做单细胞转录组数据分析。</p>
+        <p>联系：<a href="mailto:zaurak.ai@icloud.com">zaurak.ai@icloud.com</a> ·
+            <a href="mailto:zaurak@zaur.cn">zaurak@zaur.cn</a></p>
+        <p><a href="https://github.com/zaurak-ai" rel="noopener noreferrer">GitHub</a></p>
+        <p class="fallback-hint">当前环境无法运行页面脚本，以上为静态简要信息。</p>
+    </div>
+
     <div id="app">
-        <canvas id="particles"></canvas>
-        <div class="glow-orb orb-1"></div>
-        <div class="glow-orb orb-2"></div>
+        <canvas id="particles" aria-hidden="true"></canvas>
+        <div class="glow-orb orb-1" aria-hidden="true"></div>
+        <div class="glow-orb orb-2" aria-hidden="true"></div>
 
         <div class="app-container">
             <!-- 导航栏 -->
@@ -53,10 +76,11 @@
                             :target="social.popup ? null : '_blank'"
                             :rel="social.popup ? null : 'noopener noreferrer'"
                             class="social-link" :title="social.tip || social.name"
+                            :aria-label="social.tip || social.name"
                             :aria-haspopup="social.popup ? 'dialog' : null"
-                            :aria-expanded="social.popup ? (popup && popup.key === social.key) : null"
+                            :aria-expanded="social.popup ? (popup !== null && popup.key === social.key) : null"
                             @click.stop="onSocial(social, $event)">
-                            <i :class="social.icon"></i>
+                            <i :class="social.icon" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
@@ -66,7 +90,7 @@
                 <!-- About -->
                 <section id="about" class="section" :class="{ visible: visibleSections.about }">
                     <div class="section-header">
-                        <i class="ri-user-star-line"></i>
+                        <i class="ri-user-star-line" aria-hidden="true"></i>
                         <h2>About Me</h2>
                         <span class="section-line"></span>
                     </div>
@@ -75,16 +99,16 @@
                     </div>
                     <div class="about-grid">
                         <div v-for="card in about.cards" :key="card.title" class="about-card">
-                            <div class="about-icon"><i :class="card.icon"></i></div>
+                            <div class="about-icon"><i :class="card.icon" aria-hidden="true"></i></div>
                             <h3>{{ card.title }}</h3>
                             <p>{{ card.desc }}</p>
                         </div>
                     </div>
                     <div class="quote-box">
-                        <i class="ri-double-quotes-l"></i>
+                        <i class="ri-double-quotes-l" aria-hidden="true"></i>
                         <div class="quote-content" :key="quoteIndex">
-                            <p class="quote-original">{{ currentQuote.en }}</p>
-                            <p class="quote-author">— {{ currentQuote.author }}</p>
+                            <p class="quote-original" lang="en">{{ currentQuote.en }}</p>
+                            <p class="quote-author" lang="en">— {{ currentQuote.author }}</p>
                         </div>
                     </div>
                 </section>
@@ -92,7 +116,7 @@
                 <!-- Experience / Education -->
                 <section id="experience" class="section" :class="{ visible: visibleSections.experience }">
                     <div class="section-header">
-                        <i class="ri-graduation-cap-line"></i>
+                        <i class="ri-graduation-cap-line" aria-hidden="true"></i>
                         <h2>Education</h2>
                         <span class="section-line"></span>
                     </div>
@@ -116,7 +140,7 @@
                 <!-- Skills -->
                 <section id="skills" class="section" :class="{ visible: visibleSections.skills }">
                     <div class="section-header">
-                        <i class="ri-stack-line"></i>
+                        <i class="ri-stack-line" aria-hidden="true"></i>
                         <h2>Research Skills</h2>
                         <span class="section-line"></span>
                     </div>
@@ -124,7 +148,7 @@
                         <div v-for="category in skills" :key="category.name" class="tech-category">
                             <div class="tech-head">
                                 <span class="tech-index">{{ category.index }}</span>
-                                <h3><i :class="category.icon"></i> {{ category.name }}</h3>
+                                <h3><i :class="category.icon" aria-hidden="true"></i> {{ category.name }}</h3>
                             </div>
                             <p class="tech-desc">{{ category.desc }}</p>
                             <div class="tech-tags">
@@ -137,14 +161,14 @@
                 <!-- Projects -->
                 <section id="projects" class="section" :class="{ visible: visibleSections.projects }">
                     <div class="section-header">
-                        <i class="ri-folder-fill"></i>
+                        <i class="ri-folder-fill" aria-hidden="true"></i>
                         <h2>Research</h2>
                         <span class="section-line"></span>
                     </div>
                     <div class="projects-grid">
                         <div v-for="project in projects" :key="project.title" class="project-card">
                             <div class="project-header">
-                                <i :class="project.icon"></i>
+                                <i :class="project.icon" aria-hidden="true"></i>
                                 <h3>{{ project.title }}</h3>
                             </div>
                             <p class="project-desc">{{ project.desc }}</p>
@@ -165,7 +189,7 @@
                 <section id="stats" class="section section-stats" :class="{ visible: visibleSections.stats }">
                     <div class="stats-grid">
                         <div v-for="stat in stats" :key="stat.label" class="stat-item">
-                            <div class="stat-number" :id="stat.id || null">{{ stat.value }}</div>
+                            <div class="stat-number">{{ stat.value }}</div>
                             <div class="stat-label">{{ stat.label }}</div>
                         </div>
                     </div>
@@ -174,14 +198,14 @@
                 <!-- Links -->
                 <section id="links" class="section" :class="{ visible: visibleSections.links }">
                     <div class="section-header">
-                        <i class="ri-link"></i>
+                        <i class="ri-link" aria-hidden="true"></i>
                         <h2>Resources</h2>
                         <span class="section-line"></span>
                     </div>
                     <div class="links-grid">
                         <a v-for="link in resourceLinks" :key="link.name" :href="link.url" target="_blank"
-                            class="link-card">
-                            <i :class="link.icon"></i>
+                            rel="noopener noreferrer" class="link-card">
+                            <i :class="link.icon" aria-hidden="true"></i>
                             <span>{{ link.name }}</span>
                             <p>{{ link.desc }}</p>
                         </a>
@@ -204,9 +228,9 @@
                                 :target="social.popup ? null : '_blank'"
                                 :rel="social.popup ? null : 'noopener noreferrer'"
                                 :aria-haspopup="social.popup ? 'dialog' : null"
-                                :aria-expanded="social.popup ? (popup && popup.key === social.key) : null"
+                                :aria-expanded="social.popup ? (popup !== null && popup.key === social.key) : null"
                                 @click.stop="onSocial(social, $event)">
-                                <i :class="social.icon"></i> {{ social.name }}
+                                <i :class="social.icon" aria-hidden="true"></i> {{ social.name }}
                             </a>
                         </div>
                     </div>
@@ -216,7 +240,7 @@
                     <p class="copyright-sub">
                         <span><a href="https://github.com/zaurak-ai" target="_blank" rel="noopener noreferrer">GitHub</a></span>
                         <span class="divider">|</span>
-                        <span>Made with <i class="ri-heart-fill"></i> in China</span>
+                        <span>Made with <i class="ri-heart-fill" aria-hidden="true"></i> in China</span>
                     </p>
                 </div>
             </footer>
@@ -227,12 +251,13 @@
                 <div class="popover-label">{{ popup.label }}</div>
                 <code class="popover-value" @click="selectValue($event)">{{ popup.value }}</code>
                 <div class="popover-actions">
-                    <button ref="copyBtn" type="button" class="popover-copy" @click="copyValue(popup.value)">
-                        <i :class="copied ? 'ri-check-line' : (copyFailed ? 'ri-error-warning-line' : 'ri-file-copy-line')"></i>
+                    <button ref="copyBtn" type="button" class="popover-copy" aria-live="polite"
+                        @click="copyValue(popup.value)">
+                        <i :class="copied ? 'ri-check-line' : (copyFailed ? 'ri-error-warning-line' : 'ri-file-copy-line')" aria-hidden="true"></i>
                         {{ copyFailed ? '请手动复制' : (copied ? '已复制' : '复制') }}
                     </button>
                     <a v-if="popup.mailto" :href="popup.mailto" class="popover-mail">
-                        <i class="ri-send-plane-line"></i> 写邮件
+                        <i class="ri-send-plane-line" aria-hidden="true"></i> 写邮件
                     </a>
                 </div>
             </div>
@@ -241,10 +266,20 @@
 
     <script src="static/js/vue.global.prod.js"></script>
     <script>
+        // Vue 未加载成功时显示静态兜底，避免留下未渲染的模板字面量
+        if (typeof Vue === 'undefined') {
+            document.documentElement.classList.remove('motion-ready');
+            document.documentElement.classList.add('vue-failed');
+        } else {
+        try {
         const { createApp, ref, reactive, onMounted, computed, nextTick } = Vue;
 
         createApp({
             setup() {
+                // 减少动效偏好：统一在此判定，供打字机、粒子与引言轮换共用
+                const reduceMotion = window.matchMedia &&
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
                 // ===== 站点配置 =====
                 const site = reactive({
                     name: 'Zaurak',
@@ -421,6 +456,7 @@
                 const quoteIndex = ref(0);
                 const currentQuote = computed(() => quotes.value[quoteIndex.value]);
                 const rotateQuotes = () => {
+                    if (reduceMotion) return;   // 减少动效时保持首条，不自动切换
                     setInterval(() => { quoteIndex.value = (quoteIndex.value + 1) % quotes.value.length; }, 9000);
                 };
 
@@ -437,6 +473,7 @@
                 // ===== 打字效果 =====
                 const typeWriter = () => {
                     const texts = ['Hello, World', '生命科学 × 信息科学', '中山大学生命科学学院', 'Stay Curious, Keep Building'];
+                    if (reduceMotion) { typedText.value = texts[0]; return; }
                     let textIndex = 0, charIndex = 0, isDeleting = false;
 
                     const type = () => {
@@ -459,9 +496,11 @@
 
                 // ===== 粒子背景 =====
                 const initParticles = () => {
+                    if (reduceMotion) return;      // 减少动效偏好下不启用粒子动画
                     const canvas = document.getElementById('particles');
                     if (!canvas) return;
                     const ctx = canvas.getContext('2d');
+                    if (!ctx) return;
                     let particles = [];
                     let mouse = { x: null, y: null };
 
@@ -487,7 +526,7 @@
                             this.y += this.vy;
                             if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
                             if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-                            if (mouse.x && mouse.y) {
+                            if (mouse.x !== null && mouse.y !== null) {
                                 const dx = mouse.x - this.x, dy = mouse.y - this.y;
                                 const d = Math.sqrt(dx * dx + dy * dy);
                                 if (d < 150) { this.x -= dx * 0.01; this.y -= dy * 0.01; }
@@ -509,7 +548,9 @@
                         for (let i = 0; i < count; i++) particles.push(new Particle());
                     };
 
+                    let rafId = null;
                     const animate = () => {
+                        if (document.hidden) { rafId = null; return; }  // 标签页隐藏时暂停
                         ctx.clearRect(0, 0, canvas.width, canvas.height);
                         particles.forEach(p => { p.update(); p.draw(); });
                         for (let i = 0; i < particles.length; i++) {
@@ -533,19 +574,30 @@
                                 }
                             }
                         }
-                        requestAnimationFrame(animate);
+                        rafId = requestAnimationFrame(animate);
+                    };
+                    const resumeAnimation = () => {
+                        if (rafId === null && !document.hidden) rafId = requestAnimationFrame(animate);
                     };
                     init();
-                    animate();
+                    resumeAnimation();
+                    document.addEventListener('visibilitychange', resumeAnimation);
                 };
 
-                // ===== 滚动监听 =====
+                // ===== 滚动监听（渐进增强：不支持则保持全部可见） =====
                 const initScrollObserver = () => {
+                    if (!('IntersectionObserver' in window) || reduceMotion) {
+                        Object.keys(visibleSections).forEach(k => { visibleSections[k] = true; });
+                        return;
+                    }
+                    let observerFired = false;
                     const observer = new IntersectionObserver((entries) => {
+                        observerFired = true;
                         entries.forEach(entry => {
-                            const id = entry.target.id;
-                            if (id && visibleSections.hasOwnProperty(id)) {
-                                visibleSections[id] = entry.isIntersecting;
+                            // 进入过视口即保持可见，避免回滚时内容再次淡出
+                            if (entry.isIntersecting && entry.target.id &&
+                                visibleSections.hasOwnProperty(entry.target.id)) {
+                                visibleSections[entry.target.id] = true;
                             }
                         });
                     }, { threshold: 0.15 });
@@ -553,6 +605,10 @@
                     document.querySelectorAll('.section').forEach(section => {
                         observer.observe(section);
                     });
+                    // 保险：观察器从未回调说明机制失效，恢复全部可见，杜绝空白页
+                    setTimeout(() => {
+                        if (!observerFired) document.documentElement.classList.remove('motion-ready');
+                    }, 1500);
                 };
 
                 // ===== 联系方式弹窗 =====
@@ -681,6 +737,12 @@
                 };
             }
         }).mount('#app');
+        } catch (err) {
+            document.documentElement.classList.remove('motion-ready');
+            document.documentElement.classList.add('vue-failed');
+            console.error('页面初始化失败：', err);
+        }
+        }
     </script>
 </body>
 

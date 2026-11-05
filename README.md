@@ -1,6 +1,6 @@
 # zaur.cn
 
-Zaur 的个人主页。纯静态单页，Vue 3 + 原生 CSS，无构建步骤。
+Zaurak 的个人主页。纯静态单页，Vue 3 + 原生 CSS，无构建步骤。
 
 基于 [quietseek/home](https://github.com/quietseek/home)（MIT）改造：Vue 与 Remix Icon 均改为本地引入（无 CDN 依赖），恢复「教育经历」板块，联系方式改为点击弹出可复制文本框，其余文案全部替换。
 
@@ -47,7 +47,7 @@ npm run dev      # 起在 http://localhost:3000
 
 - 真实姓名、性别、年龄、政治面貌、籍贯/常住地、身份证号、手机号、家庭地址、私人邮箱
 - 语言考试分数、具体课程分数与学分（绩点按 `experience` 中的 `gpa` 字段展示，不写具体课程成绩）
-- 导师与课题组成员姓名、实验室门牌、社团职务、公众号发文等可反查身份的信息
+- 导师与课题组成员姓名、实验室门牌、公众号发文等可反查身份的信息（**例外**：用户明确授权在 `experience` 中保留「班长兼副团支书」这一学生职务，勿自行删除）
 - 未发表课题的具体机制、实验路线、构建体/细胞系名称、专利号、产量数值、模型指标
 - 志愿服务时长等与个人身份无关的冗余细节
 
@@ -57,8 +57,10 @@ npm run dev      # 起在 http://localhost:3000
 
 ## 部署到 Cloudflare Pages
 
-1. 把这个仓库推到你自己的 GitHub
-2. Cloudflare 控制台 → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
+仓库为 `Zaurak-ai/mypage`（私有）。确保本地改动已推送后：
+
+1. Cloudflare 控制台 → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
+2. 在 GitHub 授权页允许访问该私有仓库
 3. 选中仓库，构建配置这样填：
 
    | 字段 | 值 |
@@ -80,6 +82,8 @@ npm run dev      # 起在 http://localhost:3000
 
 - **零外部请求**：一言、今日诗词、不蒜子等第三方接口均已移除。引言改为 `quotes` 中的本地名人语录（Dobzhansky 1973、Sydney Brenner 1980、Dijkstra EWD898 1984），访客数是 `stats` 中的静态展示值。
 - **图标字体已本地化**：`static/css/remixicon.css` + `static/fonts/remixicon.woff2|woff`，不再请求 jsDelivr。
+- **渐进增强与降级**：内容默认可见，入场动画只在 `<head>` 判定 `IntersectionObserver` 可用且未要求减少动效时启用（`.motion-ready`）。禁用 JavaScript、Vue 文件加载失败或初始化抛异常时，会隐藏 `#app` 并显示 `.no-js-fallback` 中的静态简介与联系方式。
+- **无障碍**：装饰性图标标记 `aria-hidden`，社交图标有 `aria-label`，英文引言标 `lang="en"`，复制按钮 `aria-live="polite"`，外链带 `rel="noopener noreferrer"`；支持 `prefers-reduced-motion`（跳过粒子、打字机与引言轮换）。窄屏导航改为紧凑换行，不再隐藏。
 - 没有备案，走的是 Cloudflare 的境外节点，国内访问速度会有波动。
 
 ## License
