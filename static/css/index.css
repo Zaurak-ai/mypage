@@ -89,7 +89,7 @@ body {
 }
 .nav-brand { font-weight: 600; font-size: 1.05rem; letter-spacing: 0.14em; color: var(--accent); font-family: 'SF Mono', monospace; }
 .nav-links { display: flex; gap: 1.8rem; }
-.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
 .nav-links a:hover { color: var(--accent); }
 
 /* ===== Hero ===== */
@@ -340,6 +340,8 @@ body {
     .links-grid { grid-template-columns: 1fr; }
     .nav-links { gap: 0.55rem; }
     .nav-links a { font-size: 0.75rem; }
+    /* 窄屏导航与品牌换成两行，navbar 约 63px，锚点偏移需留出余量 */
+    .section, .footer { scroll-margin-top: 84px; }
     .no-js-fallback { margin: 6rem 1rem; padding: 1.4rem; }
 }
 
