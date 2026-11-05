@@ -721,11 +721,6 @@
                     window.addEventListener('scroll', () => { if (popup.value) closePopup(); }, true);
                     window.addEventListener('resize', () => { if (popup.value) closePopup(); });
 
-                    // 标签页切换
-                    document.addEventListener('visibilitychange', () => {
-                        document.title = document.hidden ? '(๑•́ ₃•̀) 页面走丢了' : site.name;
-                    });
-
                     console.log(`%c⚡ ${site.name} — ${site.slogan}`, 'color:#58a6ff;font-size:16px;font-weight:bold');
                 });
 
