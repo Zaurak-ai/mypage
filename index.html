@@ -73,7 +73,7 @@
             <nav class="navbar">
                 <div class="nav-brand">{{ site.name }}</div>
                 <div class="nav-links">
-                    <a v-for="link in navLinks" :key="link.id" :href="'#' + link.id">{{ link.title }}</a>
+                    <a v-for="link in navLinks" :key="link.id" :href="'#' + link.id" lang="en">{{ link.title }}</a>
                 </div>
             </nav>
 
@@ -319,12 +319,13 @@
                 });
 
                 // ===== 导航链接 =====
+                // 文案与对应区块的英文小标题保持一致（contact 对应页脚 Connect）
                 const navLinks = ref([
-                    { id: 'about', title: '关于' },
-                    { id: 'experience', title: '经历' },
-                    { id: 'skills', title: '技能' },
-                    { id: 'projects', title: '研究' },
-                    { id: 'contact', title: '联系' }
+                    { id: 'about', title: 'About Me' },
+                    { id: 'experience', title: 'Education' },
+                    { id: 'skills', title: 'Research Skills' },
+                    { id: 'projects', title: 'Research' },
+                    { id: 'contact', title: 'Connect' }
                 ]);
 
                 // ===== 个人信息（仅用化名，不写入真实姓名等身份字段） =====
