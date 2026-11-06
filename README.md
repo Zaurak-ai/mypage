@@ -50,6 +50,7 @@ python3 _assets/subset_icons.py     # 需要 fonttools + brotli
 | `static/img/og-image.png` | 1200×630 分享卡片图 | 换头像或改 slogan 时重新生成 |
 | `static/img/favicon.png` | 64×64 标签图标 | 换头像时 |
 | `sitemap.xml` / `robots.txt` | 搜索收录 | 新增页面时 |
+| `static/img/bimi-logo.svg` | BIMI logo（SVG Tiny PS，256×256，由头像矢量化生成） | 换头像时重新生成；**必须保持公开可读**，BIMI 记录 `default._bimi` 指向它 |
 | `47385860c99e919998eb9048d164da5a.txt` | 微信站长验证（域名所有权） | **不要删、不要加进 `_redirects` 拦截列表**：微信可能定期复查，文件消失会失去认证、链接重新出现风险提示 |
 | `404.html` | 自定义 404 页 | **不要删**：Pages 检测到根目录没有 `404.html` 会把项目当 SPA，所有不存在的路径都回首页 200（软 404 / 重复内容） |
 | 页脚 `Updated 2026.11` | 最后更新时间 | 每次改内容后 |
