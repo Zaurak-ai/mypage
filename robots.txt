@@ -1,3 +1,51 @@
+# 收录策略：Google / Bing 可正常检索；国内搜索引擎与 AI 爬虫不收录。
+#
+# 重要：线上 robots.txt 由两段拼接而成——Cloudflare 会在文件开头注入
+# 「# BEGIN/END Cloudflare Managed Content」托管段（Content-Signal 与
+# Baiduspider / PetalBot / Bytespider / GPTBot 等 AI 爬虫的 Disallow），
+# 本文件内容则原样追加在托管段之后。改名、删除注释不影响这段拼接行为。
+#
+# robots.txt 的 User-agent 是「子串匹配、大小写不敏感」，写前缀即可覆盖变体：
+# 例如 Baiduspider 覆盖 Baiduspider-render / Baiduspider-image，Sogou 覆盖
+# Sogou web spider / Sogou inst spider / Sogou spider2。
+# 同一 UA 出现多个 group 时按规范合并，与托管段里已有的 Disallow 不冲突。
+
+# 国内搜索引擎爬虫
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: Sogou
+Disallow: /
+
+User-agent: 360Spider
+Disallow: /
+
+User-agent: HaosouSpider
+Disallow: /
+
+User-agent: YisouSpider
+Disallow: /
+
+User-agent: Sosospider
+Disallow: /
+
+User-agent: YodaoBot
+Disallow: /
+
+User-agent: EasouSpider
+Disallow: /
+
+User-agent: ToutiaoSpider
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+# Googlebot / Bingbot / 社交分享预览爬虫不单独列组，走通配允许；
+# 不要改成 User-agent: * / Disallow: /，那会连 Google、Bing 和分享卡片一起挡掉。
 User-agent: *
 Allow: /
 
