@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <!-- 404 页不进索引，避免与首页形成重复内容 -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>Page Not Found · Zaurak</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="/static/img/favicon.png">
+    <style>
+        :root { color-scheme: dark; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: #0d1117;
+            color: #c9d1d9;
+            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+                         "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+        }
+        main { max-width: 460px; }
+        .code {
+            font-size: clamp(72px, 18vw, 120px);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            background: linear-gradient(135deg, #58a6ff, #a371f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        h1 { margin: 20px 0 10px; font-size: 20px; font-weight: 600; color: #e6edf3; }
+        p { margin: 0 0 30px; font-size: 14px; line-height: 1.9; color: #8b949e; }
+        a {
+            display: inline-block;
+            padding: 11px 26px;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            color: #58a6ff;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background .2s, border-color .2s;
+        }
+        a:hover { background: #161b22; border-color: #58a6ff; }
+        a:focus-visible { outline: 2px solid #58a6ff; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="code" aria-hidden="true">404</div>
+        <h1>页面不存在</h1>
+        <p>这个地址没有对应的内容，也许链接已经失效。<br>回到首页继续浏览吧。</p>
+        <a href="/">返回首页</a>
+    </main>
+</body>
+
+</html>
