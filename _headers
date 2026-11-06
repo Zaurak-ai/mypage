@@ -1,0 +1,22 @@
+# Cloudflare Pages 安全响应头
+# HSTS / nosniff / Referrer-Policy 已由 Cloudflare 默认下发，此处不重复，避免冲突。
+# 注意：页面含 2 个内联 <script>（其中 Vue setup 约 25KB，所有文案配置都在里面）
+#       与 2 个内联 <style>，故 script-src / style-src 必须保留 'unsafe-inline'。
+#       Vue 用的是含运行时模板编译器的 global build，会调用 new Function，
+#       因此还需要 'unsafe-eval'；缺了它整页白屏（已用 meta CSP 预检验证）。
+#       用 CSP hash 也会因每次改文案而失效，同样不适合本项目。
+#       所以 CSP 的收益主要在 default-src / connect-src / frame-ancestors /
+#       object-src / base-uri / form-action，XSS 防护则依赖站点本身无用户输入。
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# 临时 pages.dev 与预览部署不进搜索索引，避免与 zaur.cn 形成重复内容
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

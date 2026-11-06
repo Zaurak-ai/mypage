@@ -1,0 +1,13 @@
+# 纯开发素材与平台配置不需要对访客开放，统一 301 回首页。
+# 文件仍保留在仓库里，保证本地可复现（换设备后还能重跑脚本），
+# 只是线上这些 URL 拿不到文件内容。
+/_assets/* / 301
+/package.json / 301
+/edgeone.json / 301
+/netlify.toml / 301
+/vercel.json / 301
+/.gitignore / 301
+
+# 以下保持公开，不要加进拦截列表：
+# LICENSE / NOTICE / THIRD-PARTY-LICENSES.md —— Apache-2.0 与第三方归属文本，公开是合规要求
+# README.md / sitemap.xml / robots.txt —— 项目说明与搜索收录

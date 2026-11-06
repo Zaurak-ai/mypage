@@ -55,6 +55,8 @@ python3 _assets/subset_icons.py     # 需要 fonttools + brotli
 | `static/css/index.css` 的 `font-family` | 系统字体栈 | 想改用嵌入式字体时（注意许可与体积） |
 | `index.html` 里 `index.css?v=` 的查询参数 | CSS 缓存刷新 | **每次改完 `index.css` 都要递增**，否则访客浏览器可能继续用旧样式 |
 | `index.html` 里的 `VISITOR_EPOCH_DAY` | 伪访客计数起始日 | 想把计数归零或换起点时修改（改完当天即为 0） |
+| `_headers` | Cloudflare Pages 安全响应头（CSP / X-Frame-Options / Permissions-Policy / COOP / CORP + `*.pages.dev` noindex） | 只在 Pages 部署后生效，本地预览无效；**改 CSP 前必须先做 meta CSP 预检** |
+| `_redirects` | 把 `/_assets/*` 与平台配置 301 回首页 | 新增不想公开的根目录文件时 |
 
 头像是 `static/img/avatar.png`（512×512，白底已抠成透明）。要换的话，把源图丢到 `_assets/avatar-src.jpg`，跑 `python3 _assets/make_avatar.py` 会自动裁掉白边并生成透明 PNG。
 
@@ -117,6 +119,7 @@ python3 _assets/subset_icons.py     # 需要 fonttools + brotli
 - **渐进增强与降级**：`#app` 带 `v-cloak`，Vue 挂载前由 `<head>` 内联的 `[v-cloak]{display:none}` 隐藏未编译模板，杜绝打开时闪现 `{{ }}` 原始值；这段时间显示极简的 `.boot-screen`（品牌名），挂载成功后由脚本移除。Vue 文件用 `<link rel="preload">` 提前下载以缩短等待。入场动画只在 `<head>` 判定 `IntersectionObserver` 可用且未要求减少动效时启用（`.motion-ready`）。禁用 JavaScript、Vue 文件加载失败或初始化抛异常时，会隐藏 `#app`、移除加载占位并显示 `.no-js-fallback` 中的静态简介与联系方式。
 - **无障碍**：装饰性图标标记 `aria-hidden`，社交图标有 `aria-label`，英文引言标 `lang="en"`，复制按钮 `aria-live="polite"`，外链带 `rel="noopener noreferrer"`；支持 `prefers-reduced-motion`（跳过粒子、打字机与引言轮换）。窄屏导航改为紧凑换行，不再隐藏。
 - **分享、搜索与打印**：`og:image` 为专用 1200×630 图、`favicon` 为 64×64；`index.html` 内含 Person 结构化数据，`sitemap.xml` / `robots.txt` 供搜索引擎收录。锚点跳转加了 `scroll-margin-top`，不会被固定导航遮住。`@media print` 会切成白底黑字、隐藏粒子与导航、把标题固定为 `Zaurak`、补上联系方式与外链地址。
+- **安全响应头与访问控制**：根目录的 `_headers` 由 Cloudflare Pages 解析（文件本身不会被公开），下发 CSP、`X-Frame-Options: DENY`、`Permissions-Policy`、COOP / CORP，并给 `*.pages.dev` 加 `X-Robots-Tag: noindex`。CSP 必须保留 `'unsafe-inline'`（页面有 2 个内联 `<script>` 与 2 个内联 `<style>`）和 `'unsafe-eval'`（Vue 的 global build 含运行时模板编译器，会调用 `new Function`）；**去掉任一都会整页白屏**，改策略前请用等价的 `<meta http-equiv="Content-Security-Policy">` 在本地预检。因此 CSP 的收益集中在 `default-src` / `connect-src` / `frame-ancestors` / `object-src` / `base-uri` / `form-action`，XSS 防护则依赖站点本身无用户输入。`_redirects` 把纯开发素材与平台配置 301 回首页；`LICENSE` / `NOTICE` / `THIRD-PARTY-LICENSES.md` / `README.md` / `sitemap.xml` / `robots.txt` 保持公开（合规与搜索收录需要）。**这两个文件只在 Cloudflare Pages 生效**，本地 `python3 -m http.server` 不会解析。
 - **性能**：移动端粒子数减半并关闭 `shadowBlur`，桌面观感完全不变；`prefers-reduced-motion` 下所有动画依旧关闭。
 - 没有备案，走的是 Cloudflare 的境外节点，国内访问速度会有波动。
 
