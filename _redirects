@@ -11,3 +11,5 @@
 # 以下保持公开，不要加进拦截列表：
 # LICENSE / NOTICE / THIRD-PARTY-LICENSES.md —— Apache-2.0 与第三方归属文本，公开是合规要求
 # README.md / sitemap.xml / robots.txt —— 项目说明与搜索收录
+# 47385860c99e919998eb9048d164da5a.txt —— 微信站长验证文件，必须能 200 直接读取；
+#                                         平台可能定期复查，删除或拦截会导致验证失效
