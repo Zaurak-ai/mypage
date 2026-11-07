@@ -7,7 +7,6 @@
     <meta name="color-scheme" content="dark">
     <title>Zaurak | Personal Website</title>
     <meta name="description" content="Zaurak，中山大学生命科学学院细胞生物学方向硕士在读。研究围绕肿瘤免疫与蛋白糖基化，兼做单细胞转录组数据分析。">
-    <meta name="keywords" content="Zaurak,中山大学,生命科学学院,细胞生物学,肿瘤免疫,单细胞转录组,信息科学">
     <meta name="author" content="Zaurak">
     <meta name="theme-color" content="#0d1117">
     <link rel="canonical" href="https://zaur.cn/">
@@ -22,6 +21,9 @@
     <meta property="og:site_name" content="Zaurak">
     <meta property="og:locale" content="zh_CN">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Zaurak | Personal Website">
+    <meta name="twitter:description" content="中山大学生命科学学院硕士在读，细胞生物学方向，关注肿瘤免疫与糖基化修饰。">
+    <meta name="twitter:image" content="https://zaur.cn/static/img/og-image.png">
     <link rel="icon" type="image/png" sizes="64x64" href="static/img/favicon.png">
     <script type="application/ld+json">
     {
@@ -38,7 +40,7 @@
     </script>
     <link rel="preload" as="script" href="static/js/vue.global.prod.js">
     <link rel="stylesheet" href="static/css/remixicon.css">
-    <link rel="stylesheet" href="static/css/index.css?v=20261105c">
+    <link rel="stylesheet" href="static/css/index.css?v=20261107a">
     <noscript><style>#app,.boot-screen{display:none!important}.no-js-fallback{display:block!important}</style></noscript>
     <style>
         /* Vue 挂载前隐藏未编译模板，杜绝模板字面量闪现 */
@@ -84,6 +86,7 @@
     <div class="boot-screen" aria-hidden="true"><span class="boot-name">Zaurak</span></div>
 
     <div id="app" v-cloak>
+        <a class="skip-link" href="#main-content">跳转到主要内容</a>
         <canvas id="particles" aria-hidden="true"></canvas>
         <div class="glow-orb orb-1" aria-hidden="true"></div>
         <div class="glow-orb orb-2" aria-hidden="true"></div>
@@ -124,7 +127,7 @@
                 </div>
             </header>
 
-            <main class="main-content">
+            <main id="main-content" class="main-content">
                 <!-- About -->
                 <section id="about" class="section" :class="{ visible: visibleSections.about }">
                     <div class="section-header">
@@ -801,7 +804,23 @@
                     // 弹窗关闭：点击外部 / Esc / 滚动 / 缩放
                     document.addEventListener('click', () => { if (popup.value) closePopup(); });
                     document.addEventListener('keydown', (e) => {
-                        if (e.key === 'Escape' && popup.value) closePopup(true);
+                        if (!popup.value) return;
+                        if (e.key === 'Escape') { closePopup(true); return; }
+                        // 焦点陷阱：Tab 留在 role="dialog" 内循环，避免键盘焦点跑出弹窗
+                        if (e.key !== 'Tab') return;
+                        const box = document.querySelector('.contact-popover');
+                        if (!box) return;
+                        const items = Array.from(
+                            box.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')
+                        ).filter(el => !el.disabled);
+                        if (!items.length) return;
+                        const first = items[0], last = items[items.length - 1];
+                        const outside = !box.contains(document.activeElement);
+                        if (e.shiftKey && (outside || document.activeElement === first)) {
+                            e.preventDefault(); last.focus();
+                        } else if (!e.shiftKey && (outside || document.activeElement === last)) {
+                            e.preventDefault(); first.focus();
+                        }
                     });
                     window.addEventListener('scroll', () => { if (popup.value) closePopup(); }, true);
                     window.addEventListener('resize', () => { if (popup.value) closePopup(); });
