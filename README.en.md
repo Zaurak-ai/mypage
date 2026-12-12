@@ -6,7 +6,7 @@ Zaurak's personal homepage. A pure static single-page site built with Vue 3 and 
 
 Adapted from [quietseek/home](https://github.com/quietseek/home) (MIT): Vue and Remix Icon are both loaded locally (no CDN dependency), the Education section has been restored, contact details now open in a copyable popover, and all other copy has been rewritten.
 
-> This is the English translation of [README.md](README.md). If the two versions differ, the Chinese version is authoritative.
+> This is the English translation of [README.md](README.md), based on the original Chinese text by [Zaurak-ai](https://github.com/Zaurak-ai). If the two versions differ, the Chinese version is authoritative.
 
 ## Local preview
 
