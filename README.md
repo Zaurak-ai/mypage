@@ -1,5 +1,7 @@
 # zaur.cn
 
+[English](README.en.md) | 简体中文
+
 Zaurak 的个人主页。纯静态单页，Vue 3 + 原生 CSS，无构建步骤。
 
 基于 [quietseek/home](https://github.com/quietseek/home)（MIT）改造：Vue 与 Remix Icon 均改为本地引入（无 CDN 依赖），恢复「教育经历」板块，联系方式改为点击弹出可复制文本框，其余文案全部替换。
@@ -84,10 +86,10 @@ python3 _assets/subset_icons.py     # 需要 fonttools + brotli
 
 ## 部署到 Cloudflare Pages
 
-仓库为 `Zaurak-ai/mypage`（私有）。确保本地改动已推送后：
+仓库为 `Zaurak-ai/mypage`（公开）。确保本地改动已推送后：
 
 1. Cloudflare 控制台 → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**
-2. 选 GitHub 并授权。这一步装的是 **Cloudflare Pages 的 GitHub App**（与 WorkBuddy 无关）；授权范围选 *Only select repositories* → 勾 `Zaurak-ai/mypage`，然后 **Install & Authorize** → **Begin setup**。私有仓库官方支持。
+2. 选 GitHub 并授权。这一步装的是 **Cloudflare Pages 的 GitHub App**（与 WorkBuddy 无关）；授权范围选 *Only select repositories* → 勾 `Zaurak-ai/mypage`，然后 **Install & Authorize** → **Begin setup**。公开和私有仓库均受支持。
 3. 选中仓库，构建配置这样填：
 
    | 字段 | 值 | 说明 |
